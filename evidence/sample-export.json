@@ -1,0 +1,3198 @@
+{
+  "title": "RightsLock decision report",
+  "generatedAt": "2026-11-30T14:19:59.918Z",
+  "generatedBy": "admin",
+  "scope": "all",
+  "policyVersion": 1,
+  "engineVersion": "rightslock-engine/1.0.0",
+  "auditChain": {
+    "valid": true,
+    "events": 84
+  },
+  "summary": {
+    "media": 4,
+    "activeLicenses": 7,
+    "revokedLicenses": 3,
+    "allow": 13,
+    "deny": 19,
+    "byReason": [
+      {
+        "reason_code": "VIEW_LIMIT_EXHAUSTED",
+        "severity": "low",
+        "n": 8
+      },
+      {
+        "reason_code": "STREAM_TICKET_REUSED",
+        "severity": "medium",
+        "n": 3
+      },
+      {
+        "reason_code": "STREAM_SESSION_MISMATCH",
+        "severity": "high",
+        "n": 2
+      },
+      {
+        "reason_code": "LICENSE_EXPIRED",
+        "severity": "low",
+        "n": 1
+      },
+      {
+        "reason_code": "LICENSE_NOT_FOR_USER",
+        "severity": "high",
+        "n": 1
+      },
+      {
+        "reason_code": "LICENSE_NOT_YET_VALID",
+        "severity": "low",
+        "n": 1
+      },
+      {
+        "reason_code": "LICENSE_REVOKED",
+        "severity": "medium",
+        "n": 1
+      },
+      {
+        "reason_code": "LICENSE_SIGNATURE_INVALID",
+        "severity": "critical",
+        "n": 1
+      },
+      {
+        "reason_code": "TOKEN_MALFORMED",
+        "severity": "high",
+        "n": 1
+      }
+    ],
+    "rejectedUploads": 8
+  },
+  "decisions": [
+    {
+      "id": "dec_9ff2769bb80c08eebdc6c313",
+      "at": "2026-11-30T14:19:59.586Z",
+      "kind": "STREAM",
+      "user": "bob",
+      "media": "Sample sample-artwork.png",
+      "license": "lic_f16da9de3c453fe4d5278bc0",
+      "outcome": "ALLOW",
+      "reason": "STREAM_ALLOW",
+      "severity": "info",
+      "explanation": "Single-use stream ticket redeemed by its bound session; content decrypted and watermarked.",
+      "recommendedAction": "None.",
+      "policyVersion": 1,
+      "engineVersion": "rightslock-engine/1.0.0",
+      "latencyMs": 1.438,
+      "rules": [
+        {
+          "id": "S1",
+          "name": "Ticket exists",
+          "result": "PASS",
+          "detail": "Ticket found"
+        },
+        {
+          "id": "S2",
+          "name": "Bound to this session",
+          "result": "PASS",
+          "detail": "Session matches"
+        },
+        {
+          "id": "S3",
+          "name": "Not previously used",
+          "result": "PASS",
+          "detail": "Unused"
+        },
+        {
+          "id": "S4",
+          "name": "Not expired",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:59.586Z < 2026-11-30T14:20:59.582Z"
+        },
+        {
+          "id": "S5",
+          "name": "License still active",
+          "result": "PASS",
+          "detail": "License status active"
+        }
+      ]
+    },
+    {
+      "id": "dec_a55e57a359ad6706d7f1e80c",
+      "at": "2026-11-30T14:19:59.582Z",
+      "kind": "ACCESS",
+      "user": "bob",
+      "media": "Sample sample-artwork.png",
+      "license": "lic_f16da9de3c453fe4d5278bc0",
+      "outcome": "ALLOW",
+      "reason": "ALLOW",
+      "severity": "info",
+      "explanation": "All license policy rules passed; one view was consumed.",
+      "recommendedAction": "None.",
+      "policyVersion": 1,
+      "engineVersion": "rightslock-engine/1.0.0",
+      "latencyMs": 1.209,
+      "rules": [
+        {
+          "id": "P1",
+          "name": "Token well-formed",
+          "result": "PASS",
+          "detail": "RL1.<payload>.<signature>"
+        },
+        {
+          "id": "P2",
+          "name": "Ed25519 signature valid",
+          "result": "PASS",
+          "detail": "Signature verified with server public key"
+        },
+        {
+          "id": "P3",
+          "name": "License record matches token",
+          "result": "PASS",
+          "detail": "License lic_f16da9de3c453fe4d5278bc0"
+        },
+        {
+          "id": "P4",
+          "name": "User binding",
+          "result": "PASS",
+          "detail": "License bound to usr_d3ed8759d988568aea4e3682; requester usr_d3ed8759d988568aea4e3682"
+        },
+        {
+          "id": "P5",
+          "name": "Holder account active",
+          "result": "PASS",
+          "detail": "Account status: active"
+        },
+        {
+          "id": "P6",
+          "name": "License not revoked",
+          "result": "PASS",
+          "detail": "Status active"
+        },
+        {
+          "id": "P7",
+          "name": "Media available",
+          "result": "PASS",
+          "detail": "Media status: active"
+        },
+        {
+          "id": "P8",
+          "name": "Start time reached",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:59.582Z >= nbf 2026-11-30T14:19:59.579Z"
+        },
+        {
+          "id": "P9",
+          "name": "Not expired",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:59.582Z < exp 2026-11-30T15:19:59.579Z"
+        },
+        {
+          "id": "P10",
+          "name": "Views remaining",
+          "result": "PASS",
+          "detail": "0 of 3 views used"
+        }
+      ]
+    },
+    {
+      "id": "dec_d795db71fb9e71b21e00cf04",
+      "at": "2026-11-30T14:19:59.531Z",
+      "kind": "ACCESS",
+      "user": "bob",
+      "media": "Sample sample-report.pdf",
+      "license": "lic_97590629c0de336d43054b0d",
+      "outcome": "DENY",
+      "reason": "LICENSE_REVOKED",
+      "severity": "medium",
+      "explanation": "The license was revoked by the publisher or an administrator.",
+      "recommendedAction": "None. Issue a new license if access should be restored.",
+      "policyVersion": 1,
+      "engineVersion": "rightslock-engine/1.0.0",
+      "latencyMs": 0.204,
+      "rules": [
+        {
+          "id": "P1",
+          "name": "Token well-formed",
+          "result": "PASS",
+          "detail": "RL1.<payload>.<signature>"
+        },
+        {
+          "id": "P2",
+          "name": "Ed25519 signature valid",
+          "result": "PASS",
+          "detail": "Signature verified with server public key"
+        },
+        {
+          "id": "P3",
+          "name": "License record matches token",
+          "result": "PASS",
+          "detail": "License lic_97590629c0de336d43054b0d"
+        },
+        {
+          "id": "P4",
+          "name": "User binding",
+          "result": "PASS",
+          "detail": "License bound to usr_d3ed8759d988568aea4e3682; requester usr_d3ed8759d988568aea4e3682"
+        },
+        {
+          "id": "P5",
+          "name": "Holder account active",
+          "result": "PASS",
+          "detail": "Account status: active"
+        },
+        {
+          "id": "P6",
+          "name": "License not revoked",
+          "result": "FAIL",
+          "detail": "Revoked at 2026-11-30T14:19:59.526Z"
+        },
+        {
+          "id": "P7",
+          "name": "Media available",
+          "result": "PASS",
+          "detail": "Media status: active"
+        },
+        {
+          "id": "P8",
+          "name": "Start time reached",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:59.531Z >= nbf 2026-11-30T14:19:59.519Z"
+        },
+        {
+          "id": "P9",
+          "name": "Not expired",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:59.531Z < exp 2026-11-30T15:19:59.519Z"
+        },
+        {
+          "id": "P10",
+          "name": "Views remaining",
+          "result": "PASS",
+          "detail": "1 of 5 views used"
+        }
+      ]
+    },
+    {
+      "id": "dec_6ba33b48a202eaea1abaaad2",
+      "at": "2026-11-30T14:19:59.529Z",
+      "kind": "STREAM",
+      "user": "bob",
+      "media": "Sample sample-report.pdf",
+      "license": "lic_97590629c0de336d43054b0d",
+      "outcome": "DENY",
+      "reason": "STREAM_TICKET_REUSED",
+      "severity": "medium",
+      "explanation": "The single-use stream link had already been used (replayed URL).",
+      "recommendedAction": "Investigate if repeated; legitimate users simply reopen the license.",
+      "policyVersion": 1,
+      "engineVersion": "rightslock-engine/1.0.0",
+      "latencyMs": 0.046,
+      "rules": [
+        {
+          "id": "S1",
+          "name": "Ticket exists",
+          "result": "PASS",
+          "detail": "Ticket found"
+        },
+        {
+          "id": "S2",
+          "name": "Bound to this session",
+          "result": "PASS",
+          "detail": "Session matches"
+        },
+        {
+          "id": "S3",
+          "name": "Not previously used",
+          "result": "FAIL",
+          "detail": "Used at 2026-11-30T14:19:59.526Z"
+        },
+        {
+          "id": "S4",
+          "name": "Not expired",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:59.529Z < 2026-11-30T14:20:59.522Z"
+        },
+        {
+          "id": "S5",
+          "name": "License still active",
+          "result": "FAIL",
+          "detail": "License status revoked"
+        }
+      ]
+    },
+    {
+      "id": "dec_cd6af84df04855b5a9bc1cd6",
+      "at": "2026-11-30T14:19:59.522Z",
+      "kind": "ACCESS",
+      "user": "bob",
+      "media": "Sample sample-report.pdf",
+      "license": "lic_97590629c0de336d43054b0d",
+      "outcome": "ALLOW",
+      "reason": "ALLOW",
+      "severity": "info",
+      "explanation": "All license policy rules passed; one view was consumed.",
+      "recommendedAction": "None.",
+      "policyVersion": 1,
+      "engineVersion": "rightslock-engine/1.0.0",
+      "latencyMs": 1.199,
+      "rules": [
+        {
+          "id": "P1",
+          "name": "Token well-formed",
+          "result": "PASS",
+          "detail": "RL1.<payload>.<signature>"
+        },
+        {
+          "id": "P2",
+          "name": "Ed25519 signature valid",
+          "result": "PASS",
+          "detail": "Signature verified with server public key"
+        },
+        {
+          "id": "P3",
+          "name": "License record matches token",
+          "result": "PASS",
+          "detail": "License lic_97590629c0de336d43054b0d"
+        },
+        {
+          "id": "P4",
+          "name": "User binding",
+          "result": "PASS",
+          "detail": "License bound to usr_d3ed8759d988568aea4e3682; requester usr_d3ed8759d988568aea4e3682"
+        },
+        {
+          "id": "P5",
+          "name": "Holder account active",
+          "result": "PASS",
+          "detail": "Account status: active"
+        },
+        {
+          "id": "P6",
+          "name": "License not revoked",
+          "result": "PASS",
+          "detail": "Status active"
+        },
+        {
+          "id": "P7",
+          "name": "Media available",
+          "result": "PASS",
+          "detail": "Media status: active"
+        },
+        {
+          "id": "P8",
+          "name": "Start time reached",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:59.522Z >= nbf 2026-11-30T14:19:59.519Z"
+        },
+        {
+          "id": "P9",
+          "name": "Not expired",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:59.522Z < exp 2026-11-30T15:19:59.519Z"
+        },
+        {
+          "id": "P10",
+          "name": "Views remaining",
+          "result": "PASS",
+          "detail": "0 of 5 views used"
+        }
+      ]
+    },
+    {
+      "id": "dec_d89b9c7563a538f435b155e4",
+      "at": "2026-11-30T14:19:59.516Z",
+      "kind": "ACCESS",
+      "user": "bob",
+      "media": "Sample sample-artwork.png",
+      "license": "lic_26bed070b32dfb7c00c15ab1",
+      "outcome": "DENY",
+      "reason": "VIEW_LIMIT_EXHAUSTED",
+      "severity": "low",
+      "explanation": "All permitted views for this license have been used.",
+      "recommendedAction": "Issue a new license if more views are intended.",
+      "policyVersion": 1,
+      "engineVersion": "rightslock-engine/1.0.0",
+      "latencyMs": 0.223,
+      "rules": [
+        {
+          "id": "P1",
+          "name": "Token well-formed",
+          "result": "PASS",
+          "detail": "RL1.<payload>.<signature>"
+        },
+        {
+          "id": "P2",
+          "name": "Ed25519 signature valid",
+          "result": "PASS",
+          "detail": "Signature verified with server public key"
+        },
+        {
+          "id": "P3",
+          "name": "License record matches token",
+          "result": "PASS",
+          "detail": "License lic_26bed070b32dfb7c00c15ab1"
+        },
+        {
+          "id": "P4",
+          "name": "User binding",
+          "result": "PASS",
+          "detail": "License bound to usr_d3ed8759d988568aea4e3682; requester usr_d3ed8759d988568aea4e3682"
+        },
+        {
+          "id": "P5",
+          "name": "Holder account active",
+          "result": "PASS",
+          "detail": "Account status: active"
+        },
+        {
+          "id": "P6",
+          "name": "License not revoked",
+          "result": "PASS",
+          "detail": "Status active"
+        },
+        {
+          "id": "P7",
+          "name": "Media available",
+          "result": "PASS",
+          "detail": "Media status: active"
+        },
+        {
+          "id": "P8",
+          "name": "Start time reached",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:59.516Z >= nbf 2026-11-30T14:19:59.482Z"
+        },
+        {
+          "id": "P9",
+          "name": "Not expired",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:59.516Z < exp 2026-11-30T15:19:59.482Z"
+        },
+        {
+          "id": "P10",
+          "name": "Views remaining",
+          "result": "FAIL",
+          "detail": "3 of 3 views used"
+        }
+      ]
+    },
+    {
+      "id": "dec_42cd809ff928dda9ec590943",
+      "at": "2026-11-30T14:19:59.512Z",
+      "kind": "ACCESS",
+      "user": "bob",
+      "media": "Sample sample-artwork.png",
+      "license": "lic_26bed070b32dfb7c00c15ab1",
+      "outcome": "DENY",
+      "reason": "VIEW_LIMIT_EXHAUSTED",
+      "severity": "low",
+      "explanation": "All permitted views for this license have been used.",
+      "recommendedAction": "Issue a new license if more views are intended.",
+      "policyVersion": 1,
+      "engineVersion": "rightslock-engine/1.0.0",
+      "latencyMs": 0.205,
+      "rules": [
+        {
+          "id": "P1",
+          "name": "Token well-formed",
+          "result": "PASS",
+          "detail": "RL1.<payload>.<signature>"
+        },
+        {
+          "id": "P2",
+          "name": "Ed25519 signature valid",
+          "result": "PASS",
+          "detail": "Signature verified with server public key"
+        },
+        {
+          "id": "P3",
+          "name": "License record matches token",
+          "result": "PASS",
+          "detail": "License lic_26bed070b32dfb7c00c15ab1"
+        },
+        {
+          "id": "P4",
+          "name": "User binding",
+          "result": "PASS",
+          "detail": "License bound to usr_d3ed8759d988568aea4e3682; requester usr_d3ed8759d988568aea4e3682"
+        },
+        {
+          "id": "P5",
+          "name": "Holder account active",
+          "result": "PASS",
+          "detail": "Account status: active"
+        },
+        {
+          "id": "P6",
+          "name": "License not revoked",
+          "result": "PASS",
+          "detail": "Status active"
+        },
+        {
+          "id": "P7",
+          "name": "Media available",
+          "result": "PASS",
+          "detail": "Media status: active"
+        },
+        {
+          "id": "P8",
+          "name": "Start time reached",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:59.512Z >= nbf 2026-11-30T14:19:59.482Z"
+        },
+        {
+          "id": "P9",
+          "name": "Not expired",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:59.512Z < exp 2026-11-30T15:19:59.482Z"
+        },
+        {
+          "id": "P10",
+          "name": "Views remaining",
+          "result": "FAIL",
+          "detail": "3 of 3 views used"
+        }
+      ]
+    },
+    {
+      "id": "dec_c9fd8353e99405bedfb3c915",
+      "at": "2026-11-30T14:19:59.510Z",
+      "kind": "ACCESS",
+      "user": "bob",
+      "media": "Sample sample-artwork.png",
+      "license": "lic_26bed070b32dfb7c00c15ab1",
+      "outcome": "DENY",
+      "reason": "VIEW_LIMIT_EXHAUSTED",
+      "severity": "low",
+      "explanation": "All permitted views for this license have been used.",
+      "recommendedAction": "Issue a new license if more views are intended.",
+      "policyVersion": 1,
+      "engineVersion": "rightslock-engine/1.0.0",
+      "latencyMs": 0.196,
+      "rules": [
+        {
+          "id": "P1",
+          "name": "Token well-formed",
+          "result": "PASS",
+          "detail": "RL1.<payload>.<signature>"
+        },
+        {
+          "id": "P2",
+          "name": "Ed25519 signature valid",
+          "result": "PASS",
+          "detail": "Signature verified with server public key"
+        },
+        {
+          "id": "P3",
+          "name": "License record matches token",
+          "result": "PASS",
+          "detail": "License lic_26bed070b32dfb7c00c15ab1"
+        },
+        {
+          "id": "P4",
+          "name": "User binding",
+          "result": "PASS",
+          "detail": "License bound to usr_d3ed8759d988568aea4e3682; requester usr_d3ed8759d988568aea4e3682"
+        },
+        {
+          "id": "P5",
+          "name": "Holder account active",
+          "result": "PASS",
+          "detail": "Account status: active"
+        },
+        {
+          "id": "P6",
+          "name": "License not revoked",
+          "result": "PASS",
+          "detail": "Status active"
+        },
+        {
+          "id": "P7",
+          "name": "Media available",
+          "result": "PASS",
+          "detail": "Media status: active"
+        },
+        {
+          "id": "P8",
+          "name": "Start time reached",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:59.510Z >= nbf 2026-11-30T14:19:59.482Z"
+        },
+        {
+          "id": "P9",
+          "name": "Not expired",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:59.510Z < exp 2026-11-30T15:19:59.482Z"
+        },
+        {
+          "id": "P10",
+          "name": "Views remaining",
+          "result": "FAIL",
+          "detail": "3 of 3 views used"
+        }
+      ]
+    },
+    {
+      "id": "dec_483ff427eaed76462e77feb3",
+      "at": "2026-11-30T14:19:59.507Z",
+      "kind": "ACCESS",
+      "user": "bob",
+      "media": "Sample sample-artwork.png",
+      "license": "lic_26bed070b32dfb7c00c15ab1",
+      "outcome": "DENY",
+      "reason": "VIEW_LIMIT_EXHAUSTED",
+      "severity": "low",
+      "explanation": "All permitted views for this license have been used.",
+      "recommendedAction": "Issue a new license if more views are intended.",
+      "policyVersion": 1,
+      "engineVersion": "rightslock-engine/1.0.0",
+      "latencyMs": 0.21,
+      "rules": [
+        {
+          "id": "P1",
+          "name": "Token well-formed",
+          "result": "PASS",
+          "detail": "RL1.<payload>.<signature>"
+        },
+        {
+          "id": "P2",
+          "name": "Ed25519 signature valid",
+          "result": "PASS",
+          "detail": "Signature verified with server public key"
+        },
+        {
+          "id": "P3",
+          "name": "License record matches token",
+          "result": "PASS",
+          "detail": "License lic_26bed070b32dfb7c00c15ab1"
+        },
+        {
+          "id": "P4",
+          "name": "User binding",
+          "result": "PASS",
+          "detail": "License bound to usr_d3ed8759d988568aea4e3682; requester usr_d3ed8759d988568aea4e3682"
+        },
+        {
+          "id": "P5",
+          "name": "Holder account active",
+          "result": "PASS",
+          "detail": "Account status: active"
+        },
+        {
+          "id": "P6",
+          "name": "License not revoked",
+          "result": "PASS",
+          "detail": "Status active"
+        },
+        {
+          "id": "P7",
+          "name": "Media available",
+          "result": "PASS",
+          "detail": "Media status: active"
+        },
+        {
+          "id": "P8",
+          "name": "Start time reached",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:59.507Z >= nbf 2026-11-30T14:19:59.482Z"
+        },
+        {
+          "id": "P9",
+          "name": "Not expired",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:59.507Z < exp 2026-11-30T15:19:59.482Z"
+        },
+        {
+          "id": "P10",
+          "name": "Views remaining",
+          "result": "FAIL",
+          "detail": "3 of 3 views used"
+        }
+      ]
+    },
+    {
+      "id": "dec_e757fef5222f4693c0f54a7d",
+      "at": "2026-11-30T14:19:59.506Z",
+      "kind": "ACCESS",
+      "user": "bob",
+      "media": "Sample sample-artwork.png",
+      "license": "lic_26bed070b32dfb7c00c15ab1",
+      "outcome": "DENY",
+      "reason": "VIEW_LIMIT_EXHAUSTED",
+      "severity": "low",
+      "explanation": "All permitted views for this license have been used.",
+      "recommendedAction": "Issue a new license if more views are intended.",
+      "policyVersion": 1,
+      "engineVersion": "rightslock-engine/1.0.0",
+      "latencyMs": 0.203,
+      "rules": [
+        {
+          "id": "P1",
+          "name": "Token well-formed",
+          "result": "PASS",
+          "detail": "RL1.<payload>.<signature>"
+        },
+        {
+          "id": "P2",
+          "name": "Ed25519 signature valid",
+          "result": "PASS",
+          "detail": "Signature verified with server public key"
+        },
+        {
+          "id": "P3",
+          "name": "License record matches token",
+          "result": "PASS",
+          "detail": "License lic_26bed070b32dfb7c00c15ab1"
+        },
+        {
+          "id": "P4",
+          "name": "User binding",
+          "result": "PASS",
+          "detail": "License bound to usr_d3ed8759d988568aea4e3682; requester usr_d3ed8759d988568aea4e3682"
+        },
+        {
+          "id": "P5",
+          "name": "Holder account active",
+          "result": "PASS",
+          "detail": "Account status: active"
+        },
+        {
+          "id": "P6",
+          "name": "License not revoked",
+          "result": "PASS",
+          "detail": "Status active"
+        },
+        {
+          "id": "P7",
+          "name": "Media available",
+          "result": "PASS",
+          "detail": "Media status: active"
+        },
+        {
+          "id": "P8",
+          "name": "Start time reached",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:59.506Z >= nbf 2026-11-30T14:19:59.482Z"
+        },
+        {
+          "id": "P9",
+          "name": "Not expired",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:59.506Z < exp 2026-11-30T15:19:59.482Z"
+        },
+        {
+          "id": "P10",
+          "name": "Views remaining",
+          "result": "FAIL",
+          "detail": "3 of 3 views used"
+        }
+      ]
+    },
+    {
+      "id": "dec_f90330d36b1ad836c7f7ccd0",
+      "at": "2026-11-30T14:19:59.502Z",
+      "kind": "ACCESS",
+      "user": "bob",
+      "media": "Sample sample-artwork.png",
+      "license": "lic_26bed070b32dfb7c00c15ab1",
+      "outcome": "DENY",
+      "reason": "VIEW_LIMIT_EXHAUSTED",
+      "severity": "low",
+      "explanation": "All permitted views for this license have been used.",
+      "recommendedAction": "Issue a new license if more views are intended.",
+      "policyVersion": 1,
+      "engineVersion": "rightslock-engine/1.0.0",
+      "latencyMs": 0.249,
+      "rules": [
+        {
+          "id": "P1",
+          "name": "Token well-formed",
+          "result": "PASS",
+          "detail": "RL1.<payload>.<signature>"
+        },
+        {
+          "id": "P2",
+          "name": "Ed25519 signature valid",
+          "result": "PASS",
+          "detail": "Signature verified with server public key"
+        },
+        {
+          "id": "P3",
+          "name": "License record matches token",
+          "result": "PASS",
+          "detail": "License lic_26bed070b32dfb7c00c15ab1"
+        },
+        {
+          "id": "P4",
+          "name": "User binding",
+          "result": "PASS",
+          "detail": "License bound to usr_d3ed8759d988568aea4e3682; requester usr_d3ed8759d988568aea4e3682"
+        },
+        {
+          "id": "P5",
+          "name": "Holder account active",
+          "result": "PASS",
+          "detail": "Account status: active"
+        },
+        {
+          "id": "P6",
+          "name": "License not revoked",
+          "result": "PASS",
+          "detail": "Status active"
+        },
+        {
+          "id": "P7",
+          "name": "Media available",
+          "result": "PASS",
+          "detail": "Media status: active"
+        },
+        {
+          "id": "P8",
+          "name": "Start time reached",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:59.502Z >= nbf 2026-11-30T14:19:59.482Z"
+        },
+        {
+          "id": "P9",
+          "name": "Not expired",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:59.502Z < exp 2026-11-30T15:19:59.482Z"
+        },
+        {
+          "id": "P10",
+          "name": "Views remaining",
+          "result": "FAIL",
+          "detail": "3 of 3 views used"
+        }
+      ]
+    },
+    {
+      "id": "dec_da65fbfd2d911d876333aead",
+      "at": "2026-11-30T14:19:59.500Z",
+      "kind": "ACCESS",
+      "user": "bob",
+      "media": "Sample sample-artwork.png",
+      "license": "lic_26bed070b32dfb7c00c15ab1",
+      "outcome": "DENY",
+      "reason": "VIEW_LIMIT_EXHAUSTED",
+      "severity": "low",
+      "explanation": "All permitted views for this license have been used.",
+      "recommendedAction": "Issue a new license if more views are intended.",
+      "policyVersion": 1,
+      "engineVersion": "rightslock-engine/1.0.0",
+      "latencyMs": 0.185,
+      "rules": [
+        {
+          "id": "P1",
+          "name": "Token well-formed",
+          "result": "PASS",
+          "detail": "RL1.<payload>.<signature>"
+        },
+        {
+          "id": "P2",
+          "name": "Ed25519 signature valid",
+          "result": "PASS",
+          "detail": "Signature verified with server public key"
+        },
+        {
+          "id": "P3",
+          "name": "License record matches token",
+          "result": "PASS",
+          "detail": "License lic_26bed070b32dfb7c00c15ab1"
+        },
+        {
+          "id": "P4",
+          "name": "User binding",
+          "result": "PASS",
+          "detail": "License bound to usr_d3ed8759d988568aea4e3682; requester usr_d3ed8759d988568aea4e3682"
+        },
+        {
+          "id": "P5",
+          "name": "Holder account active",
+          "result": "PASS",
+          "detail": "Account status: active"
+        },
+        {
+          "id": "P6",
+          "name": "License not revoked",
+          "result": "PASS",
+          "detail": "Status active"
+        },
+        {
+          "id": "P7",
+          "name": "Media available",
+          "result": "PASS",
+          "detail": "Media status: active"
+        },
+        {
+          "id": "P8",
+          "name": "Start time reached",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:59.500Z >= nbf 2026-11-30T14:19:59.482Z"
+        },
+        {
+          "id": "P9",
+          "name": "Not expired",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:59.500Z < exp 2026-11-30T15:19:59.482Z"
+        },
+        {
+          "id": "P10",
+          "name": "Views remaining",
+          "result": "FAIL",
+          "detail": "3 of 3 views used"
+        }
+      ]
+    },
+    {
+      "id": "dec_7953ed4143fcbe0b3d30e8d0",
+      "at": "2026-11-30T14:19:59.497Z",
+      "kind": "ACCESS",
+      "user": "bob",
+      "media": "Sample sample-artwork.png",
+      "license": "lic_26bed070b32dfb7c00c15ab1",
+      "outcome": "ALLOW",
+      "reason": "ALLOW",
+      "severity": "info",
+      "explanation": "All license policy rules passed; one view was consumed.",
+      "recommendedAction": "None.",
+      "policyVersion": 1,
+      "engineVersion": "rightslock-engine/1.0.0",
+      "latencyMs": 1.215,
+      "rules": [
+        {
+          "id": "P1",
+          "name": "Token well-formed",
+          "result": "PASS",
+          "detail": "RL1.<payload>.<signature>"
+        },
+        {
+          "id": "P2",
+          "name": "Ed25519 signature valid",
+          "result": "PASS",
+          "detail": "Signature verified with server public key"
+        },
+        {
+          "id": "P3",
+          "name": "License record matches token",
+          "result": "PASS",
+          "detail": "License lic_26bed070b32dfb7c00c15ab1"
+        },
+        {
+          "id": "P4",
+          "name": "User binding",
+          "result": "PASS",
+          "detail": "License bound to usr_d3ed8759d988568aea4e3682; requester usr_d3ed8759d988568aea4e3682"
+        },
+        {
+          "id": "P5",
+          "name": "Holder account active",
+          "result": "PASS",
+          "detail": "Account status: active"
+        },
+        {
+          "id": "P6",
+          "name": "License not revoked",
+          "result": "PASS",
+          "detail": "Status active"
+        },
+        {
+          "id": "P7",
+          "name": "Media available",
+          "result": "PASS",
+          "detail": "Media status: active"
+        },
+        {
+          "id": "P8",
+          "name": "Start time reached",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:59.497Z >= nbf 2026-11-30T14:19:59.482Z"
+        },
+        {
+          "id": "P9",
+          "name": "Not expired",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:59.497Z < exp 2026-11-30T15:19:59.482Z"
+        },
+        {
+          "id": "P10",
+          "name": "Views remaining",
+          "result": "PASS",
+          "detail": "2 of 3 views used"
+        }
+      ]
+    },
+    {
+      "id": "dec_4cfaa40da5d8f907868a56a6",
+      "at": "2026-11-30T14:19:59.494Z",
+      "kind": "ACCESS",
+      "user": "bob",
+      "media": "Sample sample-artwork.png",
+      "license": "lic_26bed070b32dfb7c00c15ab1",
+      "outcome": "ALLOW",
+      "reason": "ALLOW",
+      "severity": "info",
+      "explanation": "All license policy rules passed; one view was consumed.",
+      "recommendedAction": "None.",
+      "policyVersion": 1,
+      "engineVersion": "rightslock-engine/1.0.0",
+      "latencyMs": 1.094,
+      "rules": [
+        {
+          "id": "P1",
+          "name": "Token well-formed",
+          "result": "PASS",
+          "detail": "RL1.<payload>.<signature>"
+        },
+        {
+          "id": "P2",
+          "name": "Ed25519 signature valid",
+          "result": "PASS",
+          "detail": "Signature verified with server public key"
+        },
+        {
+          "id": "P3",
+          "name": "License record matches token",
+          "result": "PASS",
+          "detail": "License lic_26bed070b32dfb7c00c15ab1"
+        },
+        {
+          "id": "P4",
+          "name": "User binding",
+          "result": "PASS",
+          "detail": "License bound to usr_d3ed8759d988568aea4e3682; requester usr_d3ed8759d988568aea4e3682"
+        },
+        {
+          "id": "P5",
+          "name": "Holder account active",
+          "result": "PASS",
+          "detail": "Account status: active"
+        },
+        {
+          "id": "P6",
+          "name": "License not revoked",
+          "result": "PASS",
+          "detail": "Status active"
+        },
+        {
+          "id": "P7",
+          "name": "Media available",
+          "result": "PASS",
+          "detail": "Media status: active"
+        },
+        {
+          "id": "P8",
+          "name": "Start time reached",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:59.494Z >= nbf 2026-11-30T14:19:59.482Z"
+        },
+        {
+          "id": "P9",
+          "name": "Not expired",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:59.494Z < exp 2026-11-30T15:19:59.482Z"
+        },
+        {
+          "id": "P10",
+          "name": "Views remaining",
+          "result": "PASS",
+          "detail": "1 of 3 views used"
+        }
+      ]
+    },
+    {
+      "id": "dec_f7de762db7ec3222aa28a7f3",
+      "at": "2026-11-30T14:19:59.489Z",
+      "kind": "ACCESS",
+      "user": "bob",
+      "media": "Sample sample-artwork.png",
+      "license": "lic_26bed070b32dfb7c00c15ab1",
+      "outcome": "ALLOW",
+      "reason": "ALLOW",
+      "severity": "info",
+      "explanation": "All license policy rules passed; one view was consumed.",
+      "recommendedAction": "None.",
+      "policyVersion": 1,
+      "engineVersion": "rightslock-engine/1.0.0",
+      "latencyMs": 1.925,
+      "rules": [
+        {
+          "id": "P1",
+          "name": "Token well-formed",
+          "result": "PASS",
+          "detail": "RL1.<payload>.<signature>"
+        },
+        {
+          "id": "P2",
+          "name": "Ed25519 signature valid",
+          "result": "PASS",
+          "detail": "Signature verified with server public key"
+        },
+        {
+          "id": "P3",
+          "name": "License record matches token",
+          "result": "PASS",
+          "detail": "License lic_26bed070b32dfb7c00c15ab1"
+        },
+        {
+          "id": "P4",
+          "name": "User binding",
+          "result": "PASS",
+          "detail": "License bound to usr_d3ed8759d988568aea4e3682; requester usr_d3ed8759d988568aea4e3682"
+        },
+        {
+          "id": "P5",
+          "name": "Holder account active",
+          "result": "PASS",
+          "detail": "Account status: active"
+        },
+        {
+          "id": "P6",
+          "name": "License not revoked",
+          "result": "PASS",
+          "detail": "Status active"
+        },
+        {
+          "id": "P7",
+          "name": "Media available",
+          "result": "PASS",
+          "detail": "Media status: active"
+        },
+        {
+          "id": "P8",
+          "name": "Start time reached",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:59.489Z >= nbf 2026-11-30T14:19:59.482Z"
+        },
+        {
+          "id": "P9",
+          "name": "Not expired",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:59.489Z < exp 2026-11-30T15:19:59.482Z"
+        },
+        {
+          "id": "P10",
+          "name": "Views remaining",
+          "result": "PASS",
+          "detail": "0 of 3 views used"
+        }
+      ]
+    },
+    {
+      "id": "dec_67fafa8cda4a5cd69622791a",
+      "at": "2026-11-30T14:19:59.478Z",
+      "kind": "ACCESS",
+      "user": "bob",
+      "media": "Sample sample-artwork.png",
+      "license": "lic_18bb99a2945bef1af12bc328",
+      "outcome": "DENY",
+      "reason": "VIEW_LIMIT_EXHAUSTED",
+      "severity": "low",
+      "explanation": "All permitted views for this license have been used.",
+      "recommendedAction": "Issue a new license if more views are intended.",
+      "policyVersion": 1,
+      "engineVersion": "rightslock-engine/1.0.0",
+      "latencyMs": 0.204,
+      "rules": [
+        {
+          "id": "P1",
+          "name": "Token well-formed",
+          "result": "PASS",
+          "detail": "RL1.<payload>.<signature>"
+        },
+        {
+          "id": "P2",
+          "name": "Ed25519 signature valid",
+          "result": "PASS",
+          "detail": "Signature verified with server public key"
+        },
+        {
+          "id": "P3",
+          "name": "License record matches token",
+          "result": "PASS",
+          "detail": "License lic_18bb99a2945bef1af12bc328"
+        },
+        {
+          "id": "P4",
+          "name": "User binding",
+          "result": "PASS",
+          "detail": "License bound to usr_d3ed8759d988568aea4e3682; requester usr_d3ed8759d988568aea4e3682"
+        },
+        {
+          "id": "P5",
+          "name": "Holder account active",
+          "result": "PASS",
+          "detail": "Account status: active"
+        },
+        {
+          "id": "P6",
+          "name": "License not revoked",
+          "result": "PASS",
+          "detail": "Status active"
+        },
+        {
+          "id": "P7",
+          "name": "Media available",
+          "result": "PASS",
+          "detail": "Media status: active"
+        },
+        {
+          "id": "P8",
+          "name": "Start time reached",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:59.478Z >= nbf 2026-11-30T14:19:59.470Z"
+        },
+        {
+          "id": "P9",
+          "name": "Not expired",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:59.478Z < exp 2026-11-30T15:19:59.470Z"
+        },
+        {
+          "id": "P10",
+          "name": "Views remaining",
+          "result": "FAIL",
+          "detail": "2 of 2 views used"
+        }
+      ]
+    },
+    {
+      "id": "dec_b23e7a7c178cd9b0d008f182",
+      "at": "2026-11-30T14:19:59.475Z",
+      "kind": "ACCESS",
+      "user": "bob",
+      "media": "Sample sample-artwork.png",
+      "license": "lic_18bb99a2945bef1af12bc328",
+      "outcome": "ALLOW",
+      "reason": "ALLOW",
+      "severity": "info",
+      "explanation": "All license policy rules passed; one view was consumed.",
+      "recommendedAction": "None.",
+      "policyVersion": 1,
+      "engineVersion": "rightslock-engine/1.0.0",
+      "latencyMs": 1.177,
+      "rules": [
+        {
+          "id": "P1",
+          "name": "Token well-formed",
+          "result": "PASS",
+          "detail": "RL1.<payload>.<signature>"
+        },
+        {
+          "id": "P2",
+          "name": "Ed25519 signature valid",
+          "result": "PASS",
+          "detail": "Signature verified with server public key"
+        },
+        {
+          "id": "P3",
+          "name": "License record matches token",
+          "result": "PASS",
+          "detail": "License lic_18bb99a2945bef1af12bc328"
+        },
+        {
+          "id": "P4",
+          "name": "User binding",
+          "result": "PASS",
+          "detail": "License bound to usr_d3ed8759d988568aea4e3682; requester usr_d3ed8759d988568aea4e3682"
+        },
+        {
+          "id": "P5",
+          "name": "Holder account active",
+          "result": "PASS",
+          "detail": "Account status: active"
+        },
+        {
+          "id": "P6",
+          "name": "License not revoked",
+          "result": "PASS",
+          "detail": "Status active"
+        },
+        {
+          "id": "P7",
+          "name": "Media available",
+          "result": "PASS",
+          "detail": "Media status: active"
+        },
+        {
+          "id": "P8",
+          "name": "Start time reached",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:59.475Z >= nbf 2026-11-30T14:19:59.470Z"
+        },
+        {
+          "id": "P9",
+          "name": "Not expired",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:59.475Z < exp 2026-11-30T15:19:59.470Z"
+        },
+        {
+          "id": "P10",
+          "name": "Views remaining",
+          "result": "PASS",
+          "detail": "1 of 2 views used"
+        }
+      ]
+    },
+    {
+      "id": "dec_3b13b627631d21a64a73f35c",
+      "at": "2026-11-30T14:19:59.472Z",
+      "kind": "ACCESS",
+      "user": "bob",
+      "media": "Sample sample-artwork.png",
+      "license": "lic_18bb99a2945bef1af12bc328",
+      "outcome": "ALLOW",
+      "reason": "ALLOW",
+      "severity": "info",
+      "explanation": "All license policy rules passed; one view was consumed.",
+      "recommendedAction": "None.",
+      "policyVersion": 1,
+      "engineVersion": "rightslock-engine/1.0.0",
+      "latencyMs": 1.283,
+      "rules": [
+        {
+          "id": "P1",
+          "name": "Token well-formed",
+          "result": "PASS",
+          "detail": "RL1.<payload>.<signature>"
+        },
+        {
+          "id": "P2",
+          "name": "Ed25519 signature valid",
+          "result": "PASS",
+          "detail": "Signature verified with server public key"
+        },
+        {
+          "id": "P3",
+          "name": "License record matches token",
+          "result": "PASS",
+          "detail": "License lic_18bb99a2945bef1af12bc328"
+        },
+        {
+          "id": "P4",
+          "name": "User binding",
+          "result": "PASS",
+          "detail": "License bound to usr_d3ed8759d988568aea4e3682; requester usr_d3ed8759d988568aea4e3682"
+        },
+        {
+          "id": "P5",
+          "name": "Holder account active",
+          "result": "PASS",
+          "detail": "Account status: active"
+        },
+        {
+          "id": "P6",
+          "name": "License not revoked",
+          "result": "PASS",
+          "detail": "Status active"
+        },
+        {
+          "id": "P7",
+          "name": "Media available",
+          "result": "PASS",
+          "detail": "Media status: active"
+        },
+        {
+          "id": "P8",
+          "name": "Start time reached",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:59.472Z >= nbf 2026-11-30T14:19:59.470Z"
+        },
+        {
+          "id": "P9",
+          "name": "Not expired",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:59.472Z < exp 2026-11-30T15:19:59.470Z"
+        },
+        {
+          "id": "P10",
+          "name": "Views remaining",
+          "result": "PASS",
+          "detail": "0 of 2 views used"
+        }
+      ]
+    },
+    {
+      "id": "dec_5f6442b2cd6d1a63144c32ef",
+      "at": "2026-11-30T14:19:59.459Z",
+      "kind": "ACCESS",
+      "user": "bob",
+      "media": "Sample sample-lecture-notes.txt",
+      "license": "lic_3549a23450bfd51bbbdc197a",
+      "outcome": "DENY",
+      "reason": "LICENSE_NOT_YET_VALID",
+      "severity": "low",
+      "explanation": "The current time is before the license start time (not-before).",
+      "recommendedAction": "Wait until the start time or reissue with an earlier start.",
+      "policyVersion": 1,
+      "engineVersion": "rightslock-engine/1.0.0",
+      "latencyMs": 0.312,
+      "rules": [
+        {
+          "id": "P1",
+          "name": "Token well-formed",
+          "result": "PASS",
+          "detail": "RL1.<payload>.<signature>"
+        },
+        {
+          "id": "P2",
+          "name": "Ed25519 signature valid",
+          "result": "PASS",
+          "detail": "Signature verified with server public key"
+        },
+        {
+          "id": "P3",
+          "name": "License record matches token",
+          "result": "PASS",
+          "detail": "License lic_3549a23450bfd51bbbdc197a"
+        },
+        {
+          "id": "P4",
+          "name": "User binding",
+          "result": "PASS",
+          "detail": "License bound to usr_d3ed8759d988568aea4e3682; requester usr_d3ed8759d988568aea4e3682"
+        },
+        {
+          "id": "P5",
+          "name": "Holder account active",
+          "result": "PASS",
+          "detail": "Account status: active"
+        },
+        {
+          "id": "P6",
+          "name": "License not revoked",
+          "result": "PASS",
+          "detail": "Status active"
+        },
+        {
+          "id": "P7",
+          "name": "Media available",
+          "result": "PASS",
+          "detail": "Media status: active"
+        },
+        {
+          "id": "P8",
+          "name": "Start time reached",
+          "result": "FAIL",
+          "detail": "now 2026-11-30T14:19:59.459Z >= nbf 2026-11-30T15:19:59.456Z"
+        },
+        {
+          "id": "P9",
+          "name": "Not expired",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:59.459Z < exp 2026-11-30T15:29:59.456Z"
+        },
+        {
+          "id": "P10",
+          "name": "Views remaining",
+          "result": "PASS",
+          "detail": "0 of 3 views used"
+        }
+      ]
+    },
+    {
+      "id": "dec_8588e39dcb8111a9ef6726fe",
+      "at": "2026-11-30T14:19:59.451Z",
+      "kind": "ACCESS",
+      "user": "bob",
+      "media": "Sample sample-lecture-notes.txt",
+      "license": "lic_b1616966a98495e1b9141129",
+      "outcome": "DENY",
+      "reason": "LICENSE_EXPIRED",
+      "severity": "low",
+      "explanation": "The current time is after the license expiry time.",
+      "recommendedAction": "Issue a new license if continued access is intended.",
+      "policyVersion": 1,
+      "engineVersion": "rightslock-engine/1.0.0",
+      "latencyMs": 0.318,
+      "rules": [
+        {
+          "id": "P1",
+          "name": "Token well-formed",
+          "result": "PASS",
+          "detail": "RL1.<payload>.<signature>"
+        },
+        {
+          "id": "P2",
+          "name": "Ed25519 signature valid",
+          "result": "PASS",
+          "detail": "Signature verified with server public key"
+        },
+        {
+          "id": "P3",
+          "name": "License record matches token",
+          "result": "PASS",
+          "detail": "License lic_b1616966a98495e1b9141129"
+        },
+        {
+          "id": "P4",
+          "name": "User binding",
+          "result": "PASS",
+          "detail": "License bound to usr_d3ed8759d988568aea4e3682; requester usr_d3ed8759d988568aea4e3682"
+        },
+        {
+          "id": "P5",
+          "name": "Holder account active",
+          "result": "PASS",
+          "detail": "Account status: active"
+        },
+        {
+          "id": "P6",
+          "name": "License not revoked",
+          "result": "PASS",
+          "detail": "Status active"
+        },
+        {
+          "id": "P7",
+          "name": "Media available",
+          "result": "PASS",
+          "detail": "Media status: active"
+        },
+        {
+          "id": "P8",
+          "name": "Start time reached",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:59.451Z >= nbf 2026-11-30T14:19:57.143Z"
+        },
+        {
+          "id": "P9",
+          "name": "Not expired",
+          "result": "FAIL",
+          "detail": "now 2026-11-30T14:19:59.451Z < exp 2026-11-30T14:19:59.143Z"
+        },
+        {
+          "id": "P10",
+          "name": "Views remaining",
+          "result": "PASS",
+          "detail": "1 of 5 views used"
+        }
+      ]
+    },
+    {
+      "id": "dec_6117cccbb5726e3c44e6b371",
+      "at": "2026-11-30T14:19:57.145Z",
+      "kind": "ACCESS",
+      "user": "bob",
+      "media": "Sample sample-lecture-notes.txt",
+      "license": "lic_b1616966a98495e1b9141129",
+      "outcome": "ALLOW",
+      "reason": "ALLOW",
+      "severity": "info",
+      "explanation": "All license policy rules passed; one view was consumed.",
+      "recommendedAction": "None.",
+      "policyVersion": 1,
+      "engineVersion": "rightslock-engine/1.0.0",
+      "latencyMs": 1.385,
+      "rules": [
+        {
+          "id": "P1",
+          "name": "Token well-formed",
+          "result": "PASS",
+          "detail": "RL1.<payload>.<signature>"
+        },
+        {
+          "id": "P2",
+          "name": "Ed25519 signature valid",
+          "result": "PASS",
+          "detail": "Signature verified with server public key"
+        },
+        {
+          "id": "P3",
+          "name": "License record matches token",
+          "result": "PASS",
+          "detail": "License lic_b1616966a98495e1b9141129"
+        },
+        {
+          "id": "P4",
+          "name": "User binding",
+          "result": "PASS",
+          "detail": "License bound to usr_d3ed8759d988568aea4e3682; requester usr_d3ed8759d988568aea4e3682"
+        },
+        {
+          "id": "P5",
+          "name": "Holder account active",
+          "result": "PASS",
+          "detail": "Account status: active"
+        },
+        {
+          "id": "P6",
+          "name": "License not revoked",
+          "result": "PASS",
+          "detail": "Status active"
+        },
+        {
+          "id": "P7",
+          "name": "Media available",
+          "result": "PASS",
+          "detail": "Media status: active"
+        },
+        {
+          "id": "P8",
+          "name": "Start time reached",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:57.145Z >= nbf 2026-11-30T14:19:57.143Z"
+        },
+        {
+          "id": "P9",
+          "name": "Not expired",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:57.145Z < exp 2026-11-30T14:19:59.143Z"
+        },
+        {
+          "id": "P10",
+          "name": "Views remaining",
+          "result": "PASS",
+          "detail": "0 of 5 views used"
+        }
+      ]
+    },
+    {
+      "id": "dec_5c14653ca3e1bc002b2946f9",
+      "at": "2026-11-30T14:19:57.138Z",
+      "kind": "ACCESS",
+      "user": "bob",
+      "media": "Sample sample-report.pdf",
+      "license": "lic_a157cfbb52b645cb6605ddb9",
+      "outcome": "ALLOW",
+      "reason": "ALLOW",
+      "severity": "info",
+      "explanation": "All license policy rules passed; one view was consumed.",
+      "recommendedAction": "None.",
+      "policyVersion": 1,
+      "engineVersion": "rightslock-engine/1.0.0",
+      "latencyMs": 1.299,
+      "rules": [
+        {
+          "id": "P1",
+          "name": "Token well-formed",
+          "result": "PASS",
+          "detail": "RL1.<payload>.<signature>"
+        },
+        {
+          "id": "P2",
+          "name": "Ed25519 signature valid",
+          "result": "PASS",
+          "detail": "Signature verified with server public key"
+        },
+        {
+          "id": "P3",
+          "name": "License record matches token",
+          "result": "PASS",
+          "detail": "License lic_a157cfbb52b645cb6605ddb9"
+        },
+        {
+          "id": "P4",
+          "name": "User binding",
+          "result": "PASS",
+          "detail": "License bound to usr_d3ed8759d988568aea4e3682; requester usr_d3ed8759d988568aea4e3682"
+        },
+        {
+          "id": "P5",
+          "name": "Holder account active",
+          "result": "PASS",
+          "detail": "Account status: active"
+        },
+        {
+          "id": "P6",
+          "name": "License not revoked",
+          "result": "PASS",
+          "detail": "Status active"
+        },
+        {
+          "id": "P7",
+          "name": "Media available",
+          "result": "PASS",
+          "detail": "Media status: active"
+        },
+        {
+          "id": "P8",
+          "name": "Start time reached",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:57.138Z >= nbf 2026-11-30T14:19:57.104Z"
+        },
+        {
+          "id": "P9",
+          "name": "Not expired",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:57.138Z < exp 2026-11-30T15:19:57.104Z"
+        },
+        {
+          "id": "P10",
+          "name": "Views remaining",
+          "result": "PASS",
+          "detail": "0 of 1 views used"
+        }
+      ]
+    },
+    {
+      "id": "dec_4baa6eb9c97bfd263b099ba3",
+      "at": "2026-11-30T14:19:57.125Z",
+      "kind": "ACCESS",
+      "user": "bob",
+      "media": "Sample sample-report.pdf",
+      "license": "lic_e981ff2ef1051f4d25b0cc21",
+      "outcome": "DENY",
+      "reason": "LICENSE_NOT_FOR_USER",
+      "severity": "high",
+      "explanation": "The license is bound to a different user (possible license sharing).",
+      "recommendedAction": "Contact the license holder; revoke the license if it was shared.",
+      "policyVersion": 1,
+      "engineVersion": "rightslock-engine/1.0.0",
+      "latencyMs": 0.458,
+      "rules": [
+        {
+          "id": "P1",
+          "name": "Token well-formed",
+          "result": "PASS",
+          "detail": "RL1.<payload>.<signature>"
+        },
+        {
+          "id": "P2",
+          "name": "Ed25519 signature valid",
+          "result": "PASS",
+          "detail": "Signature verified with server public key"
+        },
+        {
+          "id": "P3",
+          "name": "License record matches token",
+          "result": "PASS",
+          "detail": "License lic_e981ff2ef1051f4d25b0cc21"
+        },
+        {
+          "id": "P4",
+          "name": "User binding",
+          "result": "FAIL",
+          "detail": "License bound to usr_913a9cd13b4ff0fca2508e0b; requester usr_d3ed8759d988568aea4e3682"
+        },
+        {
+          "id": "P5",
+          "name": "Holder account active",
+          "result": "PASS",
+          "detail": "Account status: active"
+        },
+        {
+          "id": "P6",
+          "name": "License not revoked",
+          "result": "PASS",
+          "detail": "Status active"
+        },
+        {
+          "id": "P7",
+          "name": "Media available",
+          "result": "PASS",
+          "detail": "Media status: active"
+        },
+        {
+          "id": "P8",
+          "name": "Start time reached",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:57.125Z >= nbf 2026-11-30T14:19:57.122Z"
+        },
+        {
+          "id": "P9",
+          "name": "Not expired",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:57.125Z < exp 2026-11-30T15:19:57.122Z"
+        },
+        {
+          "id": "P10",
+          "name": "Views remaining",
+          "result": "PASS",
+          "detail": "0 of 1 views used"
+        }
+      ]
+    },
+    {
+      "id": "dec_a22639d28833606fa56995bb",
+      "at": "2026-11-30T14:19:57.116Z",
+      "kind": "ACCESS",
+      "user": "bob",
+      "media": null,
+      "license": null,
+      "outcome": "DENY",
+      "reason": "TOKEN_MALFORMED",
+      "severity": "high",
+      "explanation": "The presented license is not a well-formed RL1 token.",
+      "recommendedAction": "Ask the viewer to reopen the license from \"My licenses\"; investigate repeated attempts.",
+      "policyVersion": 1,
+      "engineVersion": "rightslock-engine/1.0.0",
+      "latencyMs": 0.081,
+      "rules": [
+        {
+          "id": "P1",
+          "name": "Token well-formed",
+          "result": "FAIL",
+          "detail": "Not an RL1 token"
+        },
+        {
+          "id": "P2",
+          "name": "Ed25519 signature valid",
+          "result": "SKIPPED",
+          "detail": "Signature does not match payload"
+        },
+        {
+          "id": "P3",
+          "name": "License record matches token",
+          "result": "SKIPPED",
+          "detail": "Skipped: token not trusted"
+        },
+        {
+          "id": "P4",
+          "name": "User binding",
+          "result": "SKIPPED",
+          "detail": "Skipped: earlier rule failed"
+        },
+        {
+          "id": "P5",
+          "name": "Holder account active",
+          "result": "SKIPPED",
+          "detail": "Skipped: earlier rule failed"
+        },
+        {
+          "id": "P6",
+          "name": "License not revoked",
+          "result": "SKIPPED",
+          "detail": "Skipped: earlier rule failed"
+        },
+        {
+          "id": "P7",
+          "name": "Media available",
+          "result": "SKIPPED",
+          "detail": "Skipped: earlier rule failed"
+        },
+        {
+          "id": "P8",
+          "name": "Start time reached",
+          "result": "SKIPPED",
+          "detail": "Skipped: earlier rule failed"
+        },
+        {
+          "id": "P9",
+          "name": "Not expired",
+          "result": "SKIPPED",
+          "detail": "Skipped: earlier rule failed"
+        },
+        {
+          "id": "P10",
+          "name": "Views remaining",
+          "result": "SKIPPED",
+          "detail": "Skipped: earlier rule failed"
+        }
+      ]
+    },
+    {
+      "id": "dec_e61897abe70717ace8ee874f",
+      "at": "2026-11-30T14:19:57.110Z",
+      "kind": "ACCESS",
+      "user": "bob",
+      "media": null,
+      "license": null,
+      "outcome": "DENY",
+      "reason": "LICENSE_SIGNATURE_INVALID",
+      "severity": "critical",
+      "explanation": "The Ed25519 signature does not match the license contents: the license was altered or forged.",
+      "recommendedAction": "Treat as tampering. Review the user's activity and consider revoking the account.",
+      "policyVersion": 1,
+      "engineVersion": "rightslock-engine/1.0.0",
+      "latencyMs": 0.258,
+      "rules": [
+        {
+          "id": "P1",
+          "name": "Token well-formed",
+          "result": "PASS",
+          "detail": "RL1.<payload>.<signature>"
+        },
+        {
+          "id": "P2",
+          "name": "Ed25519 signature valid",
+          "result": "FAIL",
+          "detail": "Signature does not match payload"
+        },
+        {
+          "id": "P3",
+          "name": "License record matches token",
+          "result": "SKIPPED",
+          "detail": "Skipped: token not trusted"
+        },
+        {
+          "id": "P4",
+          "name": "User binding",
+          "result": "SKIPPED",
+          "detail": "Skipped: earlier rule failed"
+        },
+        {
+          "id": "P5",
+          "name": "Holder account active",
+          "result": "SKIPPED",
+          "detail": "Skipped: earlier rule failed"
+        },
+        {
+          "id": "P6",
+          "name": "License not revoked",
+          "result": "SKIPPED",
+          "detail": "Skipped: earlier rule failed"
+        },
+        {
+          "id": "P7",
+          "name": "Media available",
+          "result": "SKIPPED",
+          "detail": "Skipped: earlier rule failed"
+        },
+        {
+          "id": "P8",
+          "name": "Start time reached",
+          "result": "SKIPPED",
+          "detail": "Skipped: earlier rule failed"
+        },
+        {
+          "id": "P9",
+          "name": "Not expired",
+          "result": "SKIPPED",
+          "detail": "Skipped: earlier rule failed"
+        },
+        {
+          "id": "P10",
+          "name": "Views remaining",
+          "result": "SKIPPED",
+          "detail": "Skipped: earlier rule failed"
+        }
+      ]
+    },
+    {
+      "id": "dec_5c1540724103c509a9bc73c2",
+      "at": "2026-11-30T14:19:57.094Z",
+      "kind": "STREAM",
+      "user": "bob",
+      "media": "Sample sample-artwork.png",
+      "license": "lic_0e0db487600ceacb92227d70",
+      "outcome": "DENY",
+      "reason": "STREAM_TICKET_REUSED",
+      "severity": "medium",
+      "explanation": "The single-use stream link had already been used (replayed URL).",
+      "recommendedAction": "Investigate if repeated; legitimate users simply reopen the license.",
+      "policyVersion": 1,
+      "engineVersion": "rightslock-engine/1.0.0",
+      "latencyMs": 0.063,
+      "rules": [
+        {
+          "id": "S1",
+          "name": "Ticket exists",
+          "result": "PASS",
+          "detail": "Ticket found"
+        },
+        {
+          "id": "S2",
+          "name": "Bound to this session",
+          "result": "PASS",
+          "detail": "Session matches"
+        },
+        {
+          "id": "S3",
+          "name": "Not previously used",
+          "result": "FAIL",
+          "detail": "Used at 2026-11-30T14:19:57.086Z"
+        },
+        {
+          "id": "S4",
+          "name": "Not expired",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:57.094Z < 2026-11-30T14:20:57.081Z"
+        },
+        {
+          "id": "S5",
+          "name": "License still active",
+          "result": "PASS",
+          "detail": "License status active"
+        }
+      ]
+    },
+    {
+      "id": "dec_f40897e5504ac884ed49b461",
+      "at": "2026-11-30T14:19:57.086Z",
+      "kind": "STREAM",
+      "user": "bob",
+      "media": "Sample sample-artwork.png",
+      "license": "lic_0e0db487600ceacb92227d70",
+      "outcome": "ALLOW",
+      "reason": "STREAM_ALLOW",
+      "severity": "info",
+      "explanation": "Single-use stream ticket redeemed by its bound session; content decrypted and watermarked.",
+      "recommendedAction": "None.",
+      "policyVersion": 1,
+      "engineVersion": "rightslock-engine/1.0.0",
+      "latencyMs": 3.361,
+      "rules": [
+        {
+          "id": "S1",
+          "name": "Ticket exists",
+          "result": "PASS",
+          "detail": "Ticket found"
+        },
+        {
+          "id": "S2",
+          "name": "Bound to this session",
+          "result": "PASS",
+          "detail": "Session matches"
+        },
+        {
+          "id": "S3",
+          "name": "Not previously used",
+          "result": "PASS",
+          "detail": "Unused"
+        },
+        {
+          "id": "S4",
+          "name": "Not expired",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:57.086Z < 2026-11-30T14:20:57.081Z"
+        },
+        {
+          "id": "S5",
+          "name": "License still active",
+          "result": "PASS",
+          "detail": "License status active"
+        }
+      ]
+    },
+    {
+      "id": "dec_0f91fe99b215b83ca8c8d241",
+      "at": "2026-11-30T14:19:57.081Z",
+      "kind": "ACCESS",
+      "user": "bob",
+      "media": "Sample sample-artwork.png",
+      "license": "lic_0e0db487600ceacb92227d70",
+      "outcome": "ALLOW",
+      "reason": "ALLOW",
+      "severity": "info",
+      "explanation": "All license policy rules passed; one view was consumed.",
+      "recommendedAction": "None.",
+      "policyVersion": 1,
+      "engineVersion": "rightslock-engine/1.0.0",
+      "latencyMs": 1.744,
+      "rules": [
+        {
+          "id": "P1",
+          "name": "Token well-formed",
+          "result": "PASS",
+          "detail": "RL1.<payload>.<signature>"
+        },
+        {
+          "id": "P2",
+          "name": "Ed25519 signature valid",
+          "result": "PASS",
+          "detail": "Signature verified with server public key"
+        },
+        {
+          "id": "P3",
+          "name": "License record matches token",
+          "result": "PASS",
+          "detail": "License lic_0e0db487600ceacb92227d70"
+        },
+        {
+          "id": "P4",
+          "name": "User binding",
+          "result": "PASS",
+          "detail": "License bound to usr_d3ed8759d988568aea4e3682; requester usr_d3ed8759d988568aea4e3682"
+        },
+        {
+          "id": "P5",
+          "name": "Holder account active",
+          "result": "PASS",
+          "detail": "Account status: active"
+        },
+        {
+          "id": "P6",
+          "name": "License not revoked",
+          "result": "PASS",
+          "detail": "Status active"
+        },
+        {
+          "id": "P7",
+          "name": "Media available",
+          "result": "PASS",
+          "detail": "Media status: active"
+        },
+        {
+          "id": "P8",
+          "name": "Start time reached",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:57.081Z >= nbf 2026-11-30T14:19:57.051Z"
+        },
+        {
+          "id": "P9",
+          "name": "Not expired",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:57.081Z < exp 2026-11-30T15:19:57.051Z"
+        },
+        {
+          "id": "P10",
+          "name": "Views remaining",
+          "result": "PASS",
+          "detail": "1 of 5 views used"
+        }
+      ]
+    },
+    {
+      "id": "dec_f65d534975ce1ee31ab33ce8",
+      "at": "2026-11-30T14:19:57.074Z",
+      "kind": "STREAM",
+      "user": "bob",
+      "media": "Sample sample-artwork.png",
+      "license": "lic_0e0db487600ceacb92227d70",
+      "outcome": "DENY",
+      "reason": "STREAM_TICKET_REUSED",
+      "severity": "medium",
+      "explanation": "The single-use stream link had already been used (replayed URL).",
+      "recommendedAction": "Investigate if repeated; legitimate users simply reopen the license.",
+      "policyVersion": 1,
+      "engineVersion": "rightslock-engine/1.0.0",
+      "latencyMs": 0.054,
+      "rules": [
+        {
+          "id": "S1",
+          "name": "Ticket exists",
+          "result": "PASS",
+          "detail": "Ticket found"
+        },
+        {
+          "id": "S2",
+          "name": "Bound to this session",
+          "result": "PASS",
+          "detail": "Session matches"
+        },
+        {
+          "id": "S3",
+          "name": "Not previously used",
+          "result": "FAIL",
+          "detail": "Used at 2026-11-30T14:19:57.064Z"
+        },
+        {
+          "id": "S4",
+          "name": "Not expired",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:57.074Z < 2026-11-30T14:20:57.057Z"
+        },
+        {
+          "id": "S5",
+          "name": "License still active",
+          "result": "PASS",
+          "detail": "License status active"
+        }
+      ]
+    },
+    {
+      "id": "dec_5ecb49e621b5704df8d5a8ca",
+      "at": "2026-11-30T14:19:57.069Z",
+      "kind": "STREAM",
+      "user": "carol",
+      "media": "Sample sample-artwork.png",
+      "license": "lic_0e0db487600ceacb92227d70",
+      "outcome": "DENY",
+      "reason": "STREAM_SESSION_MISMATCH",
+      "severity": "high",
+      "explanation": "The stream link was opened outside the session it was issued to (copied URL). The ticket was invalidated.",
+      "recommendedAction": "Ask the license holder how the link was shared; consider revocation.",
+      "policyVersion": 1,
+      "engineVersion": "rightslock-engine/1.0.0",
+      "latencyMs": 0.061,
+      "rules": [
+        {
+          "id": "S1",
+          "name": "Ticket exists",
+          "result": "PASS",
+          "detail": "Ticket found"
+        },
+        {
+          "id": "S2",
+          "name": "Bound to this session",
+          "result": "FAIL",
+          "detail": "Different session presented the link"
+        },
+        {
+          "id": "S3",
+          "name": "Not previously used",
+          "result": "FAIL",
+          "detail": "Used at 2026-11-30T14:19:57.064Z"
+        },
+        {
+          "id": "S4",
+          "name": "Not expired",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:57.069Z < 2026-11-30T14:20:57.057Z"
+        },
+        {
+          "id": "S5",
+          "name": "License still active",
+          "result": "PASS",
+          "detail": "License status active"
+        }
+      ]
+    },
+    {
+      "id": "dec_4c7871173227bfaef957bd2b",
+      "at": "2026-11-30T14:19:57.064Z",
+      "kind": "STREAM",
+      "user": null,
+      "media": "Sample sample-artwork.png",
+      "license": "lic_0e0db487600ceacb92227d70",
+      "outcome": "DENY",
+      "reason": "STREAM_SESSION_MISMATCH",
+      "severity": "high",
+      "explanation": "The stream link was opened outside the session it was issued to (copied URL). The ticket was invalidated.",
+      "recommendedAction": "Ask the license holder how the link was shared; consider revocation.",
+      "policyVersion": 1,
+      "engineVersion": "rightslock-engine/1.0.0",
+      "latencyMs": 1.708,
+      "rules": [
+        {
+          "id": "S1",
+          "name": "Ticket exists",
+          "result": "PASS",
+          "detail": "Ticket found"
+        },
+        {
+          "id": "S2",
+          "name": "Bound to this session",
+          "result": "FAIL",
+          "detail": "No session presented the link"
+        },
+        {
+          "id": "S3",
+          "name": "Not previously used",
+          "result": "PASS",
+          "detail": "Unused"
+        },
+        {
+          "id": "S4",
+          "name": "Not expired",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:57.064Z < 2026-11-30T14:20:57.057Z"
+        },
+        {
+          "id": "S5",
+          "name": "License still active",
+          "result": "PASS",
+          "detail": "License status active"
+        }
+      ]
+    },
+    {
+      "id": "dec_1cedbf39960a00745e9f3700",
+      "at": "2026-11-30T14:19:57.057Z",
+      "kind": "ACCESS",
+      "user": "bob",
+      "media": "Sample sample-artwork.png",
+      "license": "lic_0e0db487600ceacb92227d70",
+      "outcome": "ALLOW",
+      "reason": "ALLOW",
+      "severity": "info",
+      "explanation": "All license policy rules passed; one view was consumed.",
+      "recommendedAction": "None.",
+      "policyVersion": 1,
+      "engineVersion": "rightslock-engine/1.0.0",
+      "latencyMs": 2.734,
+      "rules": [
+        {
+          "id": "P1",
+          "name": "Token well-formed",
+          "result": "PASS",
+          "detail": "RL1.<payload>.<signature>"
+        },
+        {
+          "id": "P2",
+          "name": "Ed25519 signature valid",
+          "result": "PASS",
+          "detail": "Signature verified with server public key"
+        },
+        {
+          "id": "P3",
+          "name": "License record matches token",
+          "result": "PASS",
+          "detail": "License lic_0e0db487600ceacb92227d70"
+        },
+        {
+          "id": "P4",
+          "name": "User binding",
+          "result": "PASS",
+          "detail": "License bound to usr_d3ed8759d988568aea4e3682; requester usr_d3ed8759d988568aea4e3682"
+        },
+        {
+          "id": "P5",
+          "name": "Holder account active",
+          "result": "PASS",
+          "detail": "Account status: active"
+        },
+        {
+          "id": "P6",
+          "name": "License not revoked",
+          "result": "PASS",
+          "detail": "Status active"
+        },
+        {
+          "id": "P7",
+          "name": "Media available",
+          "result": "PASS",
+          "detail": "Media status: active"
+        },
+        {
+          "id": "P8",
+          "name": "Start time reached",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:57.057Z >= nbf 2026-11-30T14:19:57.051Z"
+        },
+        {
+          "id": "P9",
+          "name": "Not expired",
+          "result": "PASS",
+          "detail": "now 2026-11-30T14:19:57.057Z < exp 2026-11-30T15:19:57.051Z"
+        },
+        {
+          "id": "P10",
+          "name": "Views remaining",
+          "result": "PASS",
+          "detail": "0 of 5 views used"
+        }
+      ]
+    }
+  ],
+  "submissions": [
+    {
+      "id": "sub_92c682973665a429f3d30f11",
+      "at": "2026-11-30T14:19:59.700Z",
+      "user": "alice",
+      "file": "sample-artwork.png",
+      "type": "image/png",
+      "size": 24888,
+      "outcome": "REJECTED",
+      "reason": "DUPLICATE_MEDIA",
+      "severity": "low",
+      "policyVersion": 1,
+      "rules": [
+        {
+          "id": "U1",
+          "name": "File name normalised",
+          "result": "PASS",
+          "detail": "Stored as \"sample-artwork.png\""
+        },
+        {
+          "id": "U2",
+          "name": "Title valid",
+          "result": "PASS",
+          "detail": "18 characters"
+        },
+        {
+          "id": "U3",
+          "name": "Non-empty",
+          "result": "PASS",
+          "detail": "24888 bytes"
+        },
+        {
+          "id": "U4",
+          "name": "Within size limit",
+          "result": "PASS",
+          "detail": "24888 <= 5242880 bytes"
+        },
+        {
+          "id": "U5",
+          "name": "Type allowed",
+          "result": "PASS",
+          "detail": ".png -> image/png; allowed: image/png, image/jpeg, application/pdf, text/plain"
+        },
+        {
+          "id": "U6",
+          "name": "Magic bytes match extension",
+          "result": "PASS",
+          "detail": "First bytes: 89504e470d0a1a0a"
+        },
+        {
+          "id": "U7",
+          "name": "File structure complete",
+          "result": "PASS",
+          "detail": "Looks for IEND chunk"
+        },
+        {
+          "id": "U8",
+          "name": "No PDF active content",
+          "result": "SKIPPED",
+          "detail": "Not a PDF"
+        },
+        {
+          "id": "U9",
+          "name": "Not a duplicate",
+          "result": "FAIL",
+          "detail": "Same SHA-256 as med_755297a65969b8eb58678ee5"
+        }
+      ]
+    },
+    {
+      "id": "sub_c4da86b547a23fdba0a9f6af",
+      "at": "2026-11-30T14:19:59.696Z",
+      "user": "alice",
+      "file": "notes.txt",
+      "type": "text/plain",
+      "size": 14,
+      "outcome": "ACCEPTED",
+      "reason": "ACCEPTED",
+      "severity": "info",
+      "policyVersion": 1,
+      "rules": [
+        {
+          "id": "U1",
+          "name": "File name normalised",
+          "result": "PASS",
+          "detail": "Stored as \"notes.txt\""
+        },
+        {
+          "id": "U2",
+          "name": "Title valid",
+          "result": "PASS",
+          "detail": "22 characters"
+        },
+        {
+          "id": "U3",
+          "name": "Non-empty",
+          "result": "PASS",
+          "detail": "14 bytes"
+        },
+        {
+          "id": "U4",
+          "name": "Within size limit",
+          "result": "PASS",
+          "detail": "14 <= 5242880 bytes"
+        },
+        {
+          "id": "U5",
+          "name": "Type allowed",
+          "result": "PASS",
+          "detail": ".txt -> text/plain; allowed: image/png, image/jpeg, application/pdf, text/plain"
+        },
+        {
+          "id": "U6",
+          "name": "Magic bytes match extension",
+          "result": "PASS",
+          "detail": "First bytes: 7472617665727361"
+        },
+        {
+          "id": "U7",
+          "name": "Valid UTF-8 text, no NUL bytes",
+          "result": "PASS",
+          "detail": "Strict UTF-8 decode"
+        },
+        {
+          "id": "U8",
+          "name": "No PDF active content",
+          "result": "SKIPPED",
+          "detail": "Not a PDF"
+        },
+        {
+          "id": "U9",
+          "name": "Not a duplicate",
+          "result": "PASS",
+          "detail": "SHA-256 703f422d8676508e... is new"
+        },
+        {
+          "id": "E1",
+          "name": "Encrypted at rest",
+          "result": "PASS",
+          "detail": "AES-256-GCM, 96-bit IV, per-file DEK wrapped by HKDF-derived KEK; 30 bytes ciphertext"
+        }
+      ]
+    },
+    {
+      "id": "sub_6154c9a8e5ceb4a62f58cc29",
+      "at": "2026-11-30T14:19:59.693Z",
+      "user": "alice",
+      "file": "adverse-empty.txt",
+      "type": "text/plain",
+      "size": 0,
+      "outcome": "REJECTED",
+      "reason": "EMPTY_FILE",
+      "severity": "low",
+      "policyVersion": 1,
+      "rules": [
+        {
+          "id": "U1",
+          "name": "File name normalised",
+          "result": "PASS",
+          "detail": "Stored as \"adverse-empty.txt\""
+        },
+        {
+          "id": "U2",
+          "name": "Title valid",
+          "result": "PASS",
+          "detail": "17 characters"
+        },
+        {
+          "id": "U3",
+          "name": "Non-empty",
+          "result": "FAIL",
+          "detail": "0 bytes"
+        },
+        {
+          "id": "U4",
+          "name": "Within size limit",
+          "result": "SKIPPED",
+          "detail": "0 <= 5242880 bytes"
+        },
+        {
+          "id": "U5",
+          "name": "Type allowed",
+          "result": "PASS",
+          "detail": ".txt -> text/plain; allowed: image/png, image/jpeg, application/pdf, text/plain"
+        },
+        {
+          "id": "U6",
+          "name": "Magic bytes match extension",
+          "result": "SKIPPED",
+          "detail": "Not inspected"
+        },
+        {
+          "id": "U7",
+          "name": "Valid UTF-8 text, no NUL bytes",
+          "result": "SKIPPED",
+          "detail": "Strict UTF-8 decode"
+        },
+        {
+          "id": "U8",
+          "name": "No PDF active content",
+          "result": "SKIPPED",
+          "detail": "Not a PDF"
+        },
+        {
+          "id": "U9",
+          "name": "Not a duplicate",
+          "result": "SKIPPED",
+          "detail": "Skipped: earlier rule failed"
+        }
+      ]
+    },
+    {
+      "id": "sub_d940ec7b7129fd087c6f92d4",
+      "at": "2026-11-30T14:19:59.691Z",
+      "user": "alice",
+      "file": "adverse-script.html",
+      "type": null,
+      "size": 25,
+      "outcome": "REJECTED",
+      "reason": "TYPE_NOT_ALLOWED",
+      "severity": "medium",
+      "policyVersion": 1,
+      "rules": [
+        {
+          "id": "U1",
+          "name": "File name normalised",
+          "result": "PASS",
+          "detail": "Stored as \"adverse-script.html\""
+        },
+        {
+          "id": "U2",
+          "name": "Title valid",
+          "result": "PASS",
+          "detail": "19 characters"
+        },
+        {
+          "id": "U3",
+          "name": "Non-empty",
+          "result": "PASS",
+          "detail": "25 bytes"
+        },
+        {
+          "id": "U4",
+          "name": "Within size limit",
+          "result": "PASS",
+          "detail": "25 <= 5242880 bytes"
+        },
+        {
+          "id": "U5",
+          "name": "Type allowed",
+          "result": "FAIL",
+          "detail": ".html -> unknown; allowed: image/png, image/jpeg, application/pdf, text/plain"
+        },
+        {
+          "id": "U6",
+          "name": "Magic bytes match extension",
+          "result": "SKIPPED",
+          "detail": "Not inspected"
+        },
+        {
+          "id": "U7",
+          "name": "File structure complete",
+          "result": "SKIPPED",
+          "detail": "Looks for JPEG EOI marker"
+        },
+        {
+          "id": "U8",
+          "name": "No PDF active content",
+          "result": "SKIPPED",
+          "detail": "Not a PDF"
+        },
+        {
+          "id": "U9",
+          "name": "Not a duplicate",
+          "result": "SKIPPED",
+          "detail": "Skipped: earlier rule failed"
+        }
+      ]
+    },
+    {
+      "id": "sub_ced5c434460aece45de56d72",
+      "at": "2026-11-30T14:19:59.688Z",
+      "user": "alice",
+      "file": "adverse-binary.txt",
+      "type": "text/plain",
+      "size": 7,
+      "outcome": "REJECTED",
+      "reason": "TEXT_NOT_UTF8",
+      "severity": "medium",
+      "policyVersion": 1,
+      "rules": [
+        {
+          "id": "U1",
+          "name": "File name normalised",
+          "result": "PASS",
+          "detail": "Stored as \"adverse-binary.txt\""
+        },
+        {
+          "id": "U2",
+          "name": "Title valid",
+          "result": "PASS",
+          "detail": "18 characters"
+        },
+        {
+          "id": "U3",
+          "name": "Non-empty",
+          "result": "PASS",
+          "detail": "7 bytes"
+        },
+        {
+          "id": "U4",
+          "name": "Within size limit",
+          "result": "PASS",
+          "detail": "7 <= 5242880 bytes"
+        },
+        {
+          "id": "U5",
+          "name": "Type allowed",
+          "result": "PASS",
+          "detail": ".txt -> text/plain; allowed: image/png, image/jpeg, application/pdf, text/plain"
+        },
+        {
+          "id": "U6",
+          "name": "Magic bytes match extension",
+          "result": "PASS",
+          "detail": "First bytes: 48690000fffe01"
+        },
+        {
+          "id": "U7",
+          "name": "Valid UTF-8 text, no NUL bytes",
+          "result": "FAIL",
+          "detail": "Strict UTF-8 decode"
+        },
+        {
+          "id": "U8",
+          "name": "No PDF active content",
+          "result": "SKIPPED",
+          "detail": "Not a PDF"
+        },
+        {
+          "id": "U9",
+          "name": "Not a duplicate",
+          "result": "SKIPPED",
+          "detail": "Skipped: earlier rule failed"
+        }
+      ]
+    },
+    {
+      "id": "sub_6acda6b0021b410320328b70",
+      "at": "2026-11-30T14:19:59.686Z",
+      "user": "alice",
+      "file": "adverse-truncated.png",
+      "type": "image/png",
+      "size": 120,
+      "outcome": "REJECTED",
+      "reason": "STRUCTURE_INVALID",
+      "severity": "medium",
+      "policyVersion": 1,
+      "rules": [
+        {
+          "id": "U1",
+          "name": "File name normalised",
+          "result": "PASS",
+          "detail": "Stored as \"adverse-truncated.png\""
+        },
+        {
+          "id": "U2",
+          "name": "Title valid",
+          "result": "PASS",
+          "detail": "21 characters"
+        },
+        {
+          "id": "U3",
+          "name": "Non-empty",
+          "result": "PASS",
+          "detail": "120 bytes"
+        },
+        {
+          "id": "U4",
+          "name": "Within size limit",
+          "result": "PASS",
+          "detail": "120 <= 5242880 bytes"
+        },
+        {
+          "id": "U5",
+          "name": "Type allowed",
+          "result": "PASS",
+          "detail": ".png -> image/png; allowed: image/png, image/jpeg, application/pdf, text/plain"
+        },
+        {
+          "id": "U6",
+          "name": "Magic bytes match extension",
+          "result": "PASS",
+          "detail": "First bytes: 89504e470d0a1a0a"
+        },
+        {
+          "id": "U7",
+          "name": "File structure complete",
+          "result": "FAIL",
+          "detail": "Looks for IEND chunk"
+        },
+        {
+          "id": "U8",
+          "name": "No PDF active content",
+          "result": "SKIPPED",
+          "detail": "Not a PDF"
+        },
+        {
+          "id": "U9",
+          "name": "Not a duplicate",
+          "result": "SKIPPED",
+          "detail": "Skipped: earlier rule failed"
+        }
+      ]
+    },
+    {
+      "id": "sub_c95a81c533a8e9d216c61d05",
+      "at": "2026-11-30T14:19:59.675Z",
+      "user": "alice",
+      "file": "adverse-active-content.pdf",
+      "type": "application/pdf",
+      "size": 643,
+      "outcome": "REJECTED",
+      "reason": "PDF_ACTIVE_CONTENT",
+      "severity": "high",
+      "policyVersion": 1,
+      "rules": [
+        {
+          "id": "U1",
+          "name": "File name normalised",
+          "result": "PASS",
+          "detail": "Stored as \"adverse-active-content.pdf\""
+        },
+        {
+          "id": "U2",
+          "name": "Title valid",
+          "result": "PASS",
+          "detail": "26 characters"
+        },
+        {
+          "id": "U3",
+          "name": "Non-empty",
+          "result": "PASS",
+          "detail": "643 bytes"
+        },
+        {
+          "id": "U4",
+          "name": "Within size limit",
+          "result": "PASS",
+          "detail": "643 <= 5242880 bytes"
+        },
+        {
+          "id": "U5",
+          "name": "Type allowed",
+          "result": "PASS",
+          "detail": ".pdf -> application/pdf; allowed: image/png, image/jpeg, application/pdf, text/plain"
+        },
+        {
+          "id": "U6",
+          "name": "Magic bytes match extension",
+          "result": "PASS",
+          "detail": "First bytes: 255044462d312e34"
+        },
+        {
+          "id": "U7",
+          "name": "File structure complete",
+          "result": "PASS",
+          "detail": "Looks for %%EOF trailer"
+        },
+        {
+          "id": "U8",
+          "name": "No PDF active content",
+          "result": "FAIL",
+          "detail": "Indicators found: /JavaScript, /JS"
+        },
+        {
+          "id": "U9",
+          "name": "Not a duplicate",
+          "result": "SKIPPED",
+          "detail": "Skipped: earlier rule failed"
+        }
+      ]
+    },
+    {
+      "id": "sub_55256fb7a951558809b70c39",
+      "at": "2026-11-30T14:19:59.672Z",
+      "user": "alice",
+      "file": "adverse-disguised.png",
+      "type": "image/png",
+      "size": 68,
+      "outcome": "REJECTED",
+      "reason": "MAGIC_MISMATCH",
+      "severity": "high",
+      "policyVersion": 1,
+      "rules": [
+        {
+          "id": "U1",
+          "name": "File name normalised",
+          "result": "PASS",
+          "detail": "Stored as \"adverse-disguised.png\""
+        },
+        {
+          "id": "U2",
+          "name": "Title valid",
+          "result": "PASS",
+          "detail": "21 characters"
+        },
+        {
+          "id": "U3",
+          "name": "Non-empty",
+          "result": "PASS",
+          "detail": "68 bytes"
+        },
+        {
+          "id": "U4",
+          "name": "Within size limit",
+          "result": "PASS",
+          "detail": "68 <= 5242880 bytes"
+        },
+        {
+          "id": "U5",
+          "name": "Type allowed",
+          "result": "PASS",
+          "detail": ".png -> image/png; allowed: image/png, image/jpeg, application/pdf, text/plain"
+        },
+        {
+          "id": "U6",
+          "name": "Magic bytes match extension",
+          "result": "FAIL",
+          "detail": "First bytes: 4d5a205468697320"
+        },
+        {
+          "id": "U7",
+          "name": "File structure complete",
+          "result": "SKIPPED",
+          "detail": "Looks for IEND chunk"
+        },
+        {
+          "id": "U8",
+          "name": "No PDF active content",
+          "result": "SKIPPED",
+          "detail": "Not a PDF"
+        },
+        {
+          "id": "U9",
+          "name": "Not a duplicate",
+          "result": "SKIPPED",
+          "detail": "Skipped: earlier rule failed"
+        }
+      ]
+    },
+    {
+      "id": "sub_8db971564b44ad7a0e5decbb",
+      "at": "2026-11-30T14:19:59.653Z",
+      "user": "alice",
+      "file": "big.txt",
+      "type": "text/plain",
+      "size": 6291456,
+      "outcome": "REJECTED",
+      "reason": "FILE_TOO_LARGE",
+      "severity": "medium",
+      "policyVersion": 1,
+      "rules": [
+        {
+          "id": "U1",
+          "name": "File name normalised",
+          "result": "PASS",
+          "detail": "Stored as \"big.txt\""
+        },
+        {
+          "id": "U2",
+          "name": "Title valid",
+          "result": "PASS",
+          "detail": "7 characters"
+        },
+        {
+          "id": "U3",
+          "name": "Non-empty",
+          "result": "PASS",
+          "detail": "6291456 bytes"
+        },
+        {
+          "id": "U4",
+          "name": "Within size limit",
+          "result": "FAIL",
+          "detail": "6291456 <= 5242880 bytes"
+        },
+        {
+          "id": "U5",
+          "name": "Type allowed",
+          "result": "PASS",
+          "detail": ".txt -> text/plain; allowed: image/png, image/jpeg, application/pdf, text/plain"
+        },
+        {
+          "id": "U6",
+          "name": "Magic bytes match extension",
+          "result": "PASS",
+          "detail": "First bytes: 4141414141414141"
+        },
+        {
+          "id": "U7",
+          "name": "Valid UTF-8 text, no NUL bytes",
+          "result": "PASS",
+          "detail": "Strict UTF-8 decode"
+        },
+        {
+          "id": "U8",
+          "name": "No PDF active content",
+          "result": "SKIPPED",
+          "detail": "Not a PDF"
+        },
+        {
+          "id": "U9",
+          "name": "Not a duplicate",
+          "result": "SKIPPED",
+          "detail": "Skipped: earlier rule failed"
+        }
+      ]
+    },
+    {
+      "id": "sub_104ab15ff78a3922cadf4806",
+      "at": "2026-11-30T14:19:57.043Z",
+      "user": "alice",
+      "file": "sample-report.pdf",
+      "type": "application/pdf",
+      "size": 626,
+      "outcome": "ACCEPTED",
+      "reason": "ACCEPTED",
+      "severity": "info",
+      "policyVersion": 1,
+      "rules": [
+        {
+          "id": "U1",
+          "name": "File name normalised",
+          "result": "PASS",
+          "detail": "Stored as \"sample-report.pdf\""
+        },
+        {
+          "id": "U2",
+          "name": "Title valid",
+          "result": "PASS",
+          "detail": "24 characters"
+        },
+        {
+          "id": "U3",
+          "name": "Non-empty",
+          "result": "PASS",
+          "detail": "626 bytes"
+        },
+        {
+          "id": "U4",
+          "name": "Within size limit",
+          "result": "PASS",
+          "detail": "626 <= 5242880 bytes"
+        },
+        {
+          "id": "U5",
+          "name": "Type allowed",
+          "result": "PASS",
+          "detail": ".pdf -> application/pdf; allowed: image/png, image/jpeg, application/pdf, text/plain"
+        },
+        {
+          "id": "U6",
+          "name": "Magic bytes match extension",
+          "result": "PASS",
+          "detail": "First bytes: 255044462d312e34"
+        },
+        {
+          "id": "U7",
+          "name": "File structure complete",
+          "result": "PASS",
+          "detail": "Looks for %%EOF trailer"
+        },
+        {
+          "id": "U8",
+          "name": "No PDF active content",
+          "result": "PASS",
+          "detail": "No /JavaScript, /JS, /Launch, /EmbeddedFile, /RichMedia, /XFA"
+        },
+        {
+          "id": "U9",
+          "name": "Not a duplicate",
+          "result": "PASS",
+          "detail": "SHA-256 753cf9529337e998... is new"
+        },
+        {
+          "id": "E1",
+          "name": "Encrypted at rest",
+          "result": "PASS",
+          "detail": "AES-256-GCM, 96-bit IV, per-file DEK wrapped by HKDF-derived KEK; 642 bytes ciphertext"
+        }
+      ]
+    },
+    {
+      "id": "sub_cedfb9d2caa6d9f8cf3640ab",
+      "at": "2026-11-30T14:19:57.035Z",
+      "user": "alice",
+      "file": "sample-artwork.png",
+      "type": "image/png",
+      "size": 24888,
+      "outcome": "ACCEPTED",
+      "reason": "ACCEPTED",
+      "severity": "info",
+      "policyVersion": 1,
+      "rules": [
+        {
+          "id": "U1",
+          "name": "File name normalised",
+          "result": "PASS",
+          "detail": "Stored as \"sample-artwork.png\""
+        },
+        {
+          "id": "U2",
+          "name": "Title valid",
+          "result": "PASS",
+          "detail": "25 characters"
+        },
+        {
+          "id": "U3",
+          "name": "Non-empty",
+          "result": "PASS",
+          "detail": "24888 bytes"
+        },
+        {
+          "id": "U4",
+          "name": "Within size limit",
+          "result": "PASS",
+          "detail": "24888 <= 5242880 bytes"
+        },
+        {
+          "id": "U5",
+          "name": "Type allowed",
+          "result": "PASS",
+          "detail": ".png -> image/png; allowed: image/png, image/jpeg, application/pdf, text/plain"
+        },
+        {
+          "id": "U6",
+          "name": "Magic bytes match extension",
+          "result": "PASS",
+          "detail": "First bytes: 89504e470d0a1a0a"
+        },
+        {
+          "id": "U7",
+          "name": "File structure complete",
+          "result": "PASS",
+          "detail": "Looks for IEND chunk"
+        },
+        {
+          "id": "U8",
+          "name": "No PDF active content",
+          "result": "SKIPPED",
+          "detail": "Not a PDF"
+        },
+        {
+          "id": "U9",
+          "name": "Not a duplicate",
+          "result": "PASS",
+          "detail": "SHA-256 da9e71c22d6f5f5d... is new"
+        },
+        {
+          "id": "E1",
+          "name": "Encrypted at rest",
+          "result": "PASS",
+          "detail": "AES-256-GCM, 96-bit IV, per-file DEK wrapped by HKDF-derived KEK; 24904 bytes ciphertext"
+        }
+      ]
+    },
+    {
+      "id": "sub_a2d97510113826d28ffbe0d0",
+      "at": "2026-11-30T14:19:57.024Z",
+      "user": "alice",
+      "file": "sample-lecture-notes.txt",
+      "type": "text/plain",
+      "size": 217,
+      "outcome": "ACCEPTED",
+      "reason": "ACCEPTED",
+      "severity": "info",
+      "policyVersion": 1,
+      "rules": [
+        {
+          "id": "U1",
+          "name": "File name normalised",
+          "result": "PASS",
+          "detail": "Stored as \"sample-lecture-notes.txt\""
+        },
+        {
+          "id": "U2",
+          "name": "Title valid",
+          "result": "PASS",
+          "detail": "31 characters"
+        },
+        {
+          "id": "U3",
+          "name": "Non-empty",
+          "result": "PASS",
+          "detail": "217 bytes"
+        },
+        {
+          "id": "U4",
+          "name": "Within size limit",
+          "result": "PASS",
+          "detail": "217 <= 5242880 bytes"
+        },
+        {
+          "id": "U5",
+          "name": "Type allowed",
+          "result": "PASS",
+          "detail": ".txt -> text/plain; allowed: image/png, image/jpeg, application/pdf, text/plain"
+        },
+        {
+          "id": "U6",
+          "name": "Magic bytes match extension",
+          "result": "PASS",
+          "detail": "First bytes: 5269676874734c6f"
+        },
+        {
+          "id": "U7",
+          "name": "Valid UTF-8 text, no NUL bytes",
+          "result": "PASS",
+          "detail": "Strict UTF-8 decode"
+        },
+        {
+          "id": "U8",
+          "name": "No PDF active content",
+          "result": "SKIPPED",
+          "detail": "Not a PDF"
+        },
+        {
+          "id": "U9",
+          "name": "Not a duplicate",
+          "result": "PASS",
+          "detail": "SHA-256 8a570becfa64eb9f... is new"
+        },
+        {
+          "id": "E1",
+          "name": "Encrypted at rest",
+          "result": "PASS",
+          "detail": "AES-256-GCM, 96-bit IV, per-file DEK wrapped by HKDF-derived KEK; 233 bytes ciphertext"
+        }
+      ]
+    }
+  ],
+  "configChanges": []
+}

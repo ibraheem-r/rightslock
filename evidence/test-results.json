@@ -1,0 +1,254 @@
+{
+  "generatedAt": "2026-11-30T14:19:59.975Z",
+  "node": "v22.23.5",
+  "passed": 8,
+  "total": 8,
+  "results": [
+    {
+      "id": "T1",
+      "title": "Copied URL",
+      "input": "Stream URL issued to bob for lic_0e0db487600ceacb92227d70; replayed anonymously, by carol, then reused by bob",
+      "expected": "Anonymous/other-session -> 403 generic, STREAM_SESSION_MISMATCH logged, link burned; reuse -> STREAM_TICKET_REUSED",
+      "actual": "anon 403 STREAM_SESSION_MISMATCH; carol 403 STREAM_SESSION_MISMATCH; bob after leak 403; fresh link 200; replay 403 STREAM_TICKET_REUSED",
+      "evidence": "decisions dec_4c7871173227bfaef957bd2b, dec_5c1540724103c509a9bc73c2; rule S2 \"No session presented the link\"; viewer body has no license id: true",
+      "status": "PASS"
+    },
+    {
+      "id": "T2",
+      "title": "Altered license",
+      "input": "Bob edits his token payload (max views 1 -> 999, expiry +1 year) keeping the original signature; also a malformed token and Carol's token",
+      "expected": "DENY LICENSE_SIGNATURE_INVALID (critical), no view consumed; malformed -> TOKEN_MALFORMED; shared -> LICENSE_NOT_FOR_USER; original still works",
+      "actual": "403 LICENSE_SIGNATURE_INVALID/critical; viewer saw \"ACCESS_DENIED\"; views_used=0; malformed TOKEN_MALFORMED; shared LICENSE_NOT_FOR_USER; original 200",
+      "evidence": "decision dec_e61897abe70717ace8ee874f rule P2 = FAIL",
+      "status": "PASS"
+    },
+    {
+      "id": "T3",
+      "title": "Expiry",
+      "input": "lic_b1616966a98495e1b9141129: 2-second license opened at t=0 and t=2.3s; second license starting in 1 hour",
+      "expected": "t=0 ALLOW; t=2.3s DENY LICENSE_EXPIRED with viewer-safe message; future license DENY LICENSE_NOT_YET_VALID",
+      "actual": "t=0 200; t=2.3s 403 LICENSE_EXPIRED (\"This license has expired.\"); future 403 LICENSE_NOT_YET_VALID",
+      "evidence": "decision dec_8588e39dcb8111a9ef6726fe rule P9: now 2026-11-30T14:19:59.451Z < exp 2026-11-30T14:19:59.143Z",
+      "status": "PASS"
+    },
+    {
+      "id": "T4",
+      "title": "Exhausted views",
+      "input": "lic_18bb99a2945bef1af12bc328 with max_views=2 opened 3 times; second license max_views=3 hit by 10 parallel requests",
+      "expected": "Views 1-2 ALLOW, view 3 DENY VIEW_LIMIT_EXHAUSTED; burst allows exactly 3, counter never exceeds limit",
+      "actual": "200, 200, 403 VIEW_LIMIT_EXHAUSTED; burst allowed 3/10, stored views_used=3",
+      "evidence": "decision dec_67fafa8cda4a5cd69622791a rule P10: 2 of 2 views used; SQL guard \"views_used < max_views\" + CHECK constraint",
+      "status": "PASS"
+    },
+    {
+      "id": "T5",
+      "title": "Revoked user",
+      "input": "Alice revokes lic_97590629c0de336d43054b0d (first without confirmation); admin revokes user carol",
+      "expected": "Unconfirmed -> 400; pending stream link invalidated; next access DENY LICENSE_REVOKED; revoked user loses sessions, licenses and cannot log in",
+      "actual": "no-confirm 400 CONFIRMATION_REQUIRED; revoke 200 (1 links burned); pending stream 403; access 403 LICENSE_REVOKED; carol: 2 licenses revoked, 1 sessions ended, old session 401, login 401",
+      "evidence": "decision dec_d795db71fb9e71b21e00cf04; carol license status=revoked; audit LOGIN_FAILURE reason=USER_REVOKED",
+      "status": "PASS"
+    },
+    {
+      "id": "T6",
+      "title": "Offline limitations",
+      "input": "Inspect encrypted blob on disk, try decrypting without the server key, inspect license claims, trace a copy saved by an authorised viewer",
+      "expected": "Blob is ciphertext; decryption without server KEK fails; token carries no key (online check mandatory); saved copy traces to bob. Documented limitation: screen capture of rendered content cannot be prevented",
+      "actual": "plaintext magic on disk=false; entropy=7.993 bits/byte; wrong-key decrypt fails=true; token has key material=false; trace=TRACED -> bob lic_f16da9de3c453fe4d5278bc0; unmarked original=NO_WATERMARK",
+      "evidence": "docs/limitations-and-ethics.md section 1; audit LEAK_TRACE event",
+      "status": "PASS"
+    },
+    {
+      "id": "T7",
+      "title": "Threat-model documentation",
+      "input": "docs/threat-model.md and docs/diagrams/data-flow.mmd",
+      "expected": ">= 8 threats, each with asset, STRIDE category, mitigation and verifying test; DFD with trust boundaries",
+      "actual": "14 threats, 14 fully mapped; STRIDE categories covered 6/6; DFD with trust boundaries=true",
+      "evidence": "docs/threat-model.md table; docs/diagrams/data-flow.png",
+      "status": "PASS"
+    },
+    {
+      "id": "T-final",
+      "title": "Robustness, authorisation, repeats, safe failure, rule change, restart",
+      "input": "28 sub-checks: Malformed JSON -> 400 MALFORMED_JSON; Wrong Content-Type -> 415; 21 MB upload -> 413 (hard limit, stream aborted); 6 MB upload -> 422 FILE_TOO_LARGE (policy limit); adverse-disguised.png -> MAGIC_MISMATCH; adverse-active-content.pdf -> PDF_ACTIVE_CONTENT; adverse-truncated.png -> STRUCTURE_INVALID; adverse-binary.txt -> TEXT_NOT_UTF8; adverse-script.html -> TYPE_NOT_ALLOWED; adverse-empty.txt -> EMPTY_FILE; Path traversal file name normalised; Repeated submission -> 409 DUPLICATE_MEDIA; Unauthenticated API call -> 401; Viewer calls admin endpoint -> 403 + AUTHZ_DENIED logged; Publisher changes settings -> 403; Viewer uploads media -> 403; State change without CSRF token -> 403 CSRF_TOKEN_INVALID; SQL injection in login -> 401 (parameterised query); SQL injection in filter ignored; Invalid username rejected; Brute force: 6th attempt -> 429 even with correct password; Errors use stable codes and never leak stack traces; Audit log rejects UPDATE (append-only trigger); Exported report is sanitised (no tokens/hashes/keys); Config change bumps policy version and is audited with old/new values; Repeated upload under new rule is rejected and tagged with new policy version; Invalid setting value rejected; Restart: session, license counter, keys and audit chain survive",
+      "expected": "All sub-checks behave safely with specific error codes",
+      "actual": "28/28 sub-checks passed",
+      "evidence": "evidence/sample-export.json, evidence/sample-export.html, audit events AUTHZ_DENIED, CSRF_REJECTED, LOGIN_BLOCKED, CONFIG_CHANGE, SYSTEM_START",
+      "status": "PASS"
+    }
+  ],
+  "metrics": {
+    "decisionsRecorded": 35,
+    "engineDecisionLatencyMs": {
+      "p50": 0.458,
+      "p95": 2.734,
+      "max": 3.361
+    },
+    "httpAccessRoundTripMs": {
+      "samples": 27,
+      "p50": 5.6,
+      "p95": 33.11,
+      "max": 33.23
+    },
+    "reasonCodeCoverage": {
+      "exercised": 20,
+      "total": 28,
+      "notExercised": [
+        "LICENSE_NOT_FOUND",
+        "LICENSE_MISMATCH",
+        "USER_REVOKED",
+        "MEDIA_UNAVAILABLE",
+        "STREAM_TICKET_UNKNOWN",
+        "STREAM_TICKET_EXPIRED",
+        "FILENAME_INVALID",
+        "TITLE_INVALID"
+      ]
+    },
+    "confusion": {
+      "labelledCases": 27,
+      "truePositives": 20,
+      "trueNegatives": 7,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "falsePositiveRate": 0,
+      "falseNegativeRate": 0
+    }
+  },
+  "classifications": [
+    {
+      "name": "Copied URL opened without session",
+      "expectAdverse": true,
+      "flagged": true
+    },
+    {
+      "name": "Copied URL opened by another user",
+      "expectAdverse": true,
+      "flagged": true
+    },
+    {
+      "name": "Owner opens fresh link",
+      "expectAdverse": false,
+      "flagged": false
+    },
+    {
+      "name": "Replay of used link",
+      "expectAdverse": true,
+      "flagged": true
+    },
+    {
+      "name": "Tampered license (mv=999)",
+      "expectAdverse": true,
+      "flagged": true
+    },
+    {
+      "name": "Malformed license token",
+      "expectAdverse": true,
+      "flagged": true
+    },
+    {
+      "name": "License of another user (shared)",
+      "expectAdverse": true,
+      "flagged": true
+    },
+    {
+      "name": "Original untampered license",
+      "expectAdverse": false,
+      "flagged": false
+    },
+    {
+      "name": "Expired license",
+      "expectAdverse": true,
+      "flagged": true
+    },
+    {
+      "name": "Valid license before expiry",
+      "expectAdverse": false,
+      "flagged": false
+    },
+    {
+      "name": "License before start time",
+      "expectAdverse": true,
+      "flagged": true
+    },
+    {
+      "name": "View 1 of 2",
+      "expectAdverse": false,
+      "flagged": false
+    },
+    {
+      "name": "View 2 of 2",
+      "expectAdverse": false,
+      "flagged": false
+    },
+    {
+      "name": "View 3 of 2 (exhausted)",
+      "expectAdverse": true,
+      "flagged": true
+    },
+    {
+      "name": "Revoked license used",
+      "expectAdverse": true,
+      "flagged": true
+    },
+    {
+      "name": "Revoked user session reused",
+      "expectAdverse": true,
+      "flagged": true
+    },
+    {
+      "name": "Oversized upload",
+      "expectAdverse": true,
+      "flagged": true
+    },
+    {
+      "name": "Upload adverse-disguised.png",
+      "expectAdverse": true,
+      "flagged": true
+    },
+    {
+      "name": "Upload adverse-active-content.pdf",
+      "expectAdverse": true,
+      "flagged": true
+    },
+    {
+      "name": "Upload adverse-truncated.png",
+      "expectAdverse": true,
+      "flagged": true
+    },
+    {
+      "name": "Upload adverse-binary.txt",
+      "expectAdverse": true,
+      "flagged": true
+    },
+    {
+      "name": "Upload adverse-script.html",
+      "expectAdverse": true,
+      "flagged": true
+    },
+    {
+      "name": "Upload adverse-empty.txt",
+      "expectAdverse": true,
+      "flagged": true
+    },
+    {
+      "name": "Upload with traversal name (benign content)",
+      "expectAdverse": false,
+      "flagged": false
+    },
+    {
+      "name": "Upload sample-lecture-notes.txt/png/pdf (3 normal)",
+      "expectAdverse": false,
+      "flagged": false
+    },
+    {
+      "name": "Viewer calls admin API",
+      "expectAdverse": true,
+      "flagged": true
+    },
+    {
+      "name": "Password brute force",
+      "expectAdverse": true,
+      "flagged": true
+    }
+  ]
+}

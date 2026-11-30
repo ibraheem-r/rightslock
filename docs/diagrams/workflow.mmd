@@ -1,0 +1,24 @@
+sequenceDiagram
+  autonumber
+  participant P as Publisher
+  participant V as Viewer
+  participant A as API
+  participant E as Security engine
+  participant S as Storage / Audit
+  P->>A: FR-1 upload (octet-stream, name, title)
+  A->>E: validate U1-U9
+  E-->>A: ACCEPTED / REJECTED + rules
+  A->>E: FR-2 encrypt (per-file DEK, AES-256-GCM)
+  E->>S: ciphertext + wrapped DEK + submission + audit
+  P->>A: FR-3 issue license (viewer, duration, max views)
+  A->>E: sign claims (Ed25519)
+  A->>S: license record + audit
+  V->>A: FR-4 present token
+  A->>E: FR-5/FR-6 policy P1-P10 (signature, binding, revocation, time, views)
+  E-->>A: ALLOW/DENY + reason + rules
+  A->>S: atomic view consume, decision, audit
+  A-->>V: single-use stream URL (60 s, session-bound)
+  V->>A: GET /api/stream/ticket
+  A->>E: S1-S5 ticket rules, decrypt, FR-7 watermark
+  A-->>V: watermarked bytes (no-store) + visible overlay
+  A->>S: CONTENT_DELIVERED audit (hash chain)

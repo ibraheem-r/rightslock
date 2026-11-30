@@ -1,0 +1,9 @@
+flowchart TB
+  L1["1. Browser interface (public/)<br/>login, dashboard, upload, licenses, viewer, audit, settings, reports"]
+  L2["2. API / service layer (src/api, src/http)<br/>authentication, RBAC, CSRF, validation, rate limiting, stable error codes"]
+  L3["3. Security engine (src/engine)<br/>validator - vault (AES-256-GCM) - license (Ed25519) - policy - watermark - passwords - redact"]
+  L4["4. Repository layer (src/repo)<br/>parameterised SQL - append-only hash-chained audit"]
+  L5["5. Test fixtures (fixtures/, test/)<br/>safe normal + adverse samples, unit + evaluation tests"]
+  L1 -->|JSON / octet-stream| L2 --> L3 --> L4
+  L5 -.->|drives| L2
+  L5 -.->|unit tests| L3

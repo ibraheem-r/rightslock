@@ -1,0 +1,43 @@
+flowchart LR
+  subgraph EXT["External entities"]
+    PUB["Publisher / Operator"]
+    VIEW["Viewer (restricted)"]
+    ADM["Administrator"]
+  end
+  subgraph TB1["Trust boundary TB1 - Browser (untrusted client)"]
+    UI["Web UI<br/>public/app.js<br/>CSP, no inline script"]
+  end
+  subgraph SRV["Trust boundary TB1/TB2 - Node.js server (trusted)"]
+    API["API layer<br/>sessions, CSRF, RBAC,<br/>rate limits, safe errors"]
+    subgraph ENG["TB2 - Security engine"]
+      VAL["Upload validator<br/>U1-U9"]
+      ENC["Vault<br/>AES-256-GCM envelope"]
+      LIC["License signer<br/>Ed25519"]
+      POL["Policy engine<br/>P1-P10, S1-S5"]
+      WM["Watermark + trace<br/>HMAC tag"]
+    end
+  end
+  subgraph TB3["Trust boundary TB3 - Storage"]
+    DB[("SQLite<br/>users, media, licenses,<br/>decisions, settings")]
+    AUD[("Audit log<br/>append-only, hash chain")]
+    VLT[("Vault files<br/>*.enc ciphertext")]
+    KEY[("Key files 0600<br/>master.key, sealed signing key")]
+  end
+  PUB -- "credentials, media upload" --> UI
+  VIEW -- "credentials, license token" --> UI
+  ADM -- "rules, revocations, trace file" --> UI
+  UI -- "HTTPS/HTTP + cookie + CSRF header" --> API
+  API --> VAL --> ENC
+  API --> LIC
+  API --> POL
+  POL -- "ALLOW: single-use ticket" --> API
+  API --> WM
+  ENC -- "ciphertext" --> VLT
+  ENC -- "wrapped DEK" --> DB
+  LIC -- "token hash, sealed token" --> DB
+  POL -- "decision + rules + policy version" --> DB
+  API -- "security events" --> AUD
+  KEY -. "HKDF-derived keys" .-> ENG
+  WM -- "watermarked bytes, no-store" --> UI
+  UI -- "visible overlay" --> VIEW
+  VIEW -. "TB4 analog hole: screen capture" .-> OUT["Outside world"]

@@ -1,0 +1,8 @@
+RightsLock sample lecture notes
+
+Topic: Digital Rights Management
+1. Encrypt media at rest.
+2. Bind licenses to users, time and view counts.
+3. Watermark every delivered copy.
+
+This file is safe, synthetic test data.

@@ -1,0 +1,142 @@
+[
+  {
+    "name": "Malformed JSON -> 400 MALFORMED_JSON",
+    "ok": true,
+    "detail": 400
+  },
+  {
+    "name": "Wrong Content-Type -> 415",
+    "ok": true,
+    "detail": 415
+  },
+  {
+    "name": "21 MB upload -> 413 (hard limit, stream aborted)",
+    "ok": true,
+    "detail": 413
+  },
+  {
+    "name": "6 MB upload -> 422 FILE_TOO_LARGE (policy limit)",
+    "ok": true,
+    "detail": 422
+  },
+  {
+    "name": "adverse-disguised.png -> MAGIC_MISMATCH",
+    "ok": true,
+    "detail": "422 MAGIC_MISMATCH"
+  },
+  {
+    "name": "adverse-active-content.pdf -> PDF_ACTIVE_CONTENT",
+    "ok": true,
+    "detail": "422 PDF_ACTIVE_CONTENT"
+  },
+  {
+    "name": "adverse-truncated.png -> STRUCTURE_INVALID",
+    "ok": true,
+    "detail": "422 STRUCTURE_INVALID"
+  },
+  {
+    "name": "adverse-binary.txt -> TEXT_NOT_UTF8",
+    "ok": true,
+    "detail": "422 TEXT_NOT_UTF8"
+  },
+  {
+    "name": "adverse-script.html -> TYPE_NOT_ALLOWED",
+    "ok": true,
+    "detail": "422 TYPE_NOT_ALLOWED"
+  },
+  {
+    "name": "adverse-empty.txt -> EMPTY_FILE",
+    "ok": true,
+    "detail": "422 EMPTY_FILE"
+  },
+  {
+    "name": "Path traversal file name normalised",
+    "ok": true,
+    "detail": "notes.txt"
+  },
+  {
+    "name": "Repeated submission -> 409 DUPLICATE_MEDIA",
+    "ok": true,
+    "detail": 409
+  },
+  {
+    "name": "Unauthenticated API call -> 401",
+    "ok": true,
+    "detail": 401
+  },
+  {
+    "name": "Viewer calls admin endpoint -> 403 + AUTHZ_DENIED logged",
+    "ok": true,
+    "detail": 403
+  },
+  {
+    "name": "Publisher changes settings -> 403",
+    "ok": true,
+    "detail": 403
+  },
+  {
+    "name": "Viewer uploads media -> 403",
+    "ok": true,
+    "detail": 403
+  },
+  {
+    "name": "State change without CSRF token -> 403 CSRF_TOKEN_INVALID",
+    "ok": true,
+    "detail": 403
+  },
+  {
+    "name": "SQL injection in login -> 401 (parameterised query)",
+    "ok": true,
+    "detail": 401
+  },
+  {
+    "name": "SQL injection in filter ignored",
+    "ok": true,
+    "detail": 200
+  },
+  {
+    "name": "Invalid username rejected",
+    "ok": true,
+    "detail": 400
+  },
+  {
+    "name": "Brute force: 6th attempt -> 429 even with correct password",
+    "ok": true,
+    "detail": 429
+  },
+  {
+    "name": "Errors use stable codes and never leak stack traces",
+    "ok": true,
+    "detail": "[{\"error\":{\"code\":\"MALFORMED_JSON\",\"message\":\"Request body is not valid JSON.\",\""
+  },
+  {
+    "name": "Audit log rejects UPDATE (append-only trigger)",
+    "ok": true,
+    "detail": true
+  },
+  {
+    "name": "Exported report is sanitised (no tokens/hashes/keys)",
+    "ok": true,
+    "detail": "leak=false"
+  },
+  {
+    "name": "Config change bumps policy version and is audited with old/new values",
+    "ok": true,
+    "detail": "v1 -> v2"
+  },
+  {
+    "name": "Repeated upload under new rule is rejected and tagged with new policy version",
+    "ok": true,
+    "detail": "409/DUPLICATE_MEDIA (v1) -> 422/FILE_TOO_LARGE (v2)"
+  },
+  {
+    "name": "Invalid setting value rejected",
+    "ok": true,
+    "detail": 400
+  },
+  {
+    "name": "Restart: session, license counter, keys and audit chain survive",
+    "ok": true,
+    "detail": "views_used=2; chain true (96 events)"
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "name": "rightslock",
+  "version": "1.0.0",
+  "description": "RightsLock - policy-based digital media licensing prototype (Information Security project, Class 2 Group 14)",
+  "main": "src/server.js",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "seed": "node --disable-warning=ExperimentalWarning scripts/seed.js",
+    "reset": "node scripts/reset.js",
+    "fixtures": "node scripts/make-fixtures.js",
+    "test": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 --test-reporter=spec \"test/*.test.js\"",
+    "evaluate": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 --test-reporter=spec \"test/evaluation.test.js\""
+  }
+}
